@@ -219,6 +219,38 @@ input::placeholder{color:#cdb8e0aa}
 .pf-pill{border-radius:14px;padding:8px 12px;background:var(--chip);border:2px solid var(--gold)}
 .pf-pill.g{border-color:var(--pink);border-style:dashed}.pf-pill.o{border-color:var(--orange);grid-column:1/-1}
 .pf-pill span{display:block;font-size:13px;color:var(--soft)}.pf-pill b{font-size:16px;line-height:1.25}
+/* ---------- התדריך: לפני המקצה, על התפקוד של היום ---------- */
+.bq{background:var(--card);border:2px solid var(--pink);border-radius:20px;padding:26px 20px 20px;text-align:center;box-shadow:0 0 28px #FF2E8844;animation:bin .45s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes bin{from{opacity:0;transform:translateX(-40px) rotate(-3deg)}}
+.bq .n{color:var(--soft);font-size:14px;margin:0 0 10px}
+.bq .t{font-size:24px;font-weight:800;line-height:1.3;margin:0 0 22px;text-wrap:balance}
+.bq .nav{margin-top:0;justify-content:center}
+.btn.yes{background:var(--pink);color:#FFF6E9}
+.bdots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.bdots i{width:10px;height:10px;border-radius:50%;background:#ffffff22}.bdots i.on{background:var(--pink)}.bdots i.no{background:var(--teal)}
+.blist{display:flex;flex-direction:column;gap:8px}
+.bitem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--chip);border:2px solid transparent;min-height:48px}
+.bitem .mk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;color:#1B0A33}
+.bitem[aria-pressed=true]{border-color:var(--c);background:#3E1670}
+.bitem[aria-pressed=true] .mk{background:var(--c)}
+.bitem:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bmsg{text-align:center;font-weight:800;color:var(--gold);margin:14px 0 0}
+.bnick{color:var(--gold);font-weight:800;font-size:22px;margin:0 0 4px}
+.bdef{font-size:19px;margin:0 0 14px}
+.bstage{margin-top:6px}
+.bstage .pt.miss{animation:none;opacity:.35}
+.bcar{display:grid;gap:8px;margin-top:12px}
+.bcar p{margin:0;padding:10px 14px;border-radius:14px;background:var(--chip);font-size:16px}.bcar b{color:var(--teal)}
+.bnote{border:2px dashed var(--orange);border-radius:14px;padding:12px 14px;margin:12px 0 0;font-weight:600}
+.bsim{font-size:24px;font-weight:800;line-height:1.35;text-align:center;margin:4px 0;text-wrap:balance}
+.bmytip{text-align:center;color:var(--soft);margin:14px 0 0}.bmytip b{color:var(--gold)}
+.opt.rev{animation:up .5s both}
+.bchip3{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.bchip3 span{padding:12px 20px;border-radius:999px;font-weight:800;font-size:18px;border:2px solid;animation:up .5s both}
+.bmap .tile{min-height:64px}
+.bmap .tile[aria-expanded=true]{grid-column:1/-1;border-color:var(--c);background:#3E1670}
+.bmap .tile .bmi{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.bmap .tile .ex{color:var(--soft);font-size:15px;margin-top:4px}
 .hidden{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -235,6 +267,7 @@ input::placeholder{color:#cdb8e0aa}
 <main id="app"></main>
 </div>
 <nav class="tabs" id="tabs" aria-label="לשוניות"><div class="in">
+  <button class="tab" data-tab="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4 2.5 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תדריך</span></button>
   <button class="tab" data-tab="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>כרטיס</span></button>
   <button class="tab" data-tab="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-4l2.5-5h13l2.5 5v4zM3 13h18M6.5 17v2.5M17.5 17v2.5M7 15h.01M17 15h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מוסך</span><span class="gdot hidden" id="gdot" aria-label="חלק חדש מחכה"></span></button>
   <button class="tab" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>פרופיל</span></button>
@@ -304,7 +337,7 @@ const turboOn=t=>t===0||t===1;              /* "כן" ו"קצת" נחשבים ה
 const turboTimes=n=>n>1?`הטורבו הופעל ${n} פעמים`:n===1?"הטורבו הופעל פעם אחת":"הטורבו עוד לא הופעל";
 const STEPS=6;
 /* step: 0–6 הכרטיס, 7 המוסך, 8–10 קוד מוסך. cs: באיזה שלב של הכרטיס הנער היה כשעבר ללשונית המוסך */
-const fresh=()=>({step:0,cs:0,name:"",fn:null,goals:[],own:"",rate:0,turbo:null,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
+const fresh=()=>({step:0,cs:0,name:"",fn:null,goals:[],own:"",rate:0,turbo:null,help:[],helpTip:false,helpOwn:"",where:[],whereTxt:"",result:null});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem("enu-card")||"null");if(d&&typeof d==="object"&&Array.isArray(d.goals))S=Object.assign(fresh(),d)}catch(e){}
 if(S.fn===TURBO_I&&S.step<=5){S.fn=null;S.goals=[];S.step=0}   /* כרטיס ישן באמצע על "גיוס מאמץ": חוזרים לבחירת תפקוד */
@@ -707,6 +740,7 @@ const MARK=(()=>{const xs=[30,190,350,510,670],d=67.6,f=135,P=[[0,240],[4,240]];
 document.getElementById("mk").innerHTML=MARK;
 
 function lane(){
+ if(S.step===12){const n=B.sel?B.sel.length*bSteps():0,p=B.sel?B.fi*bSteps()+B.step:0;document.getElementById("lane").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<p?"on":""}"></i>`).join("");return}
  if(S.step===11){const d=PR.draft,on=d&&d.step&&!PR.view;document.getElementById("lane").innerHTML=on?Array.from({length:8},(_,i)=>`<i class="${i<d.step?"on":""}"></i>`).join(""):"";return}
  if(S.step>=7){document.getElementById("lane").innerHTML="";return}document.getElementById("lane").innerHTML=Array.from({length:STEPS},(_,i)=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}
 
@@ -856,6 +890,242 @@ function pfView(m){
  ${R.sync?`<p class="toast" id="pfsync" aria-live="polite">${PSYNC[R.sync]}</p>`:""}
  <div class="nav one"><button class="btn ghost" data-pv="">חזרה לפרופיל</button></div>`}
 
+/* =================== התדריך: "מדברים" של המפגש, לפני הכרטיס (S.step === 12) ===================
+   התוכן מהמצגת של המנחה. לכל תפקוד: [הגדרה, כשזה לא עובד, כשזה עובד, טיפים, בסימולטור, במכונית, בראש].
+   9 = הטורבו: לא אחד מתשעת התפקודים, אלא הכוח שעוזר לכולם */
+const BR=[
+ ["לעבור בין מצבים ומקומות, להגיב בהתאם, ולשנות כיוון כשצריך.",
+  ["קשה לעבור מפעילות אחת לשנייה","שינויים ואי־ודאות מלחיצים","נתקע על דרך אחת ולא רואה פתרונות אחרים","תסכול או הסתגרות כשמשהו משתנה פתאום"],
+  ["עובר מפעילות לפעילות בלי להיתקע","מסתדר גם כשהתוכנית משתנה","כשדרך אחת לא עובדת, מנסה דרך אחרת"],
+  ["קרה משהו לא צפוי? להירגע, ולבחור את הדרך הכי טובה להמשיך","יודע שמעבר מגיע? להתכונן אליו מראש, כמו לסוף ההפסקה","לחשוב מראש על תוכנית ב׳"],
+  "מסלול חדש או גשם פתאומי? מחליפים סגנון נהיגה.",
+  "מחליפים הילוך כשהדרך משתנה: עלייה, פנייה, ישורת.","עוברים ממצב למצב בלי להיתקע: מהפסקה לשיעור, ממשחק לשיעורי בית."],
+ ["לעצור פעולה או מחשבה כשהיא לא מתאימה לרגע.",
+  ["מתפרץ לדברים של אחרים","עונה לפני שהשאלה נגמרה","דוחף, מקלל או מרביץ במקום לדבר","מוציא כסף בלי לחשוב"],
+  ["מחכה לסוף השאלה ורק אז עונה","מחכה לתור שלו","כועס, ועונה במילים ולא בידיים","מתחיל בתזמון הנכון, כמו לזנק בזמן"],
+  ["סימן מוסכם שאומר לי ״עצור״","לספור עד 3 לפני שעונים","כללים ברורים שמכירים מראש"],
+  "מישהו חותך אותך בפנייה? בולמים, לא נכנסים בו.",
+  "הבלם עוצר את המכונית לפני הפנייה, לא בתוכה.","עוצרים רגע לפני שעושים או אומרים משהו."],
+ ["היכולת להתחיל משימה או פעולה.",
+  ["דוחה שיעורי בית, סידור חדר ומטלות","מתעכב בהתחלת עבודה בשיעור","מתקשה להחליט, אפילו על משחק","נשאר לבד בהפסקה, למרות שרוצה חברה"],
+  ["מתחיל שיעורי בית בלי שמזכירים","מתחיל לעבוד בכיתה יחד עם כולם","מזמין חברים כשבא לו להיפגש"],
+  ["שגרה קבועה: אותה שעה, אותו מקום","מוזיקה בזמן המשימה, פרס קטן בסוף","להתחיל בצעד קטן אחד, ולא לעשות הכל בבת אחת"],
+  "מתיישבים ומתחילים, בלי ״עוד רגע״.",
+  "בלי מתנע, גם המנוע הכי חזק לא זז.","הכוח להתחיל משימה לבד, בלי שמישהו ידחוף."],
+ ["לווסת רגשות כך שיתאימו לסיטואציה.",
+  ["תגובות חזקות מדי, או חלשות מדי","התפרצויות זעם","קשה להירגע אחרי משהו מעצבן","מתוסכל מהר, מוותר או נמנע"],
+  ["מתאים את עוצמת הרגש למצב","נרגע אחרי ריב או אכזבה","ממשיך לנסות גם כשקשה"],
+  ["נשימות או ספירה עד 10","לדעת מה מרגיע אותי: מוזיקה, אדם, מקום","לתת שם לרגש: ״אני מתוסכל עכשיו״"],
+  "אחרי תאונה נושמים וחוזרים למסלול, בלי ״כדור שלג״ של טעויות.",
+  "מערכת הקירור שומרת שהמנוע לא יתחמם מדי.","מורידים את החום כשמתעצבנים, וחוזרים לעצמי."],
+ ["לחשוב לפני, לסדר את השלבים ולפעול ברצף במשימה גדולה או ארוכה.",
+  ["דחיינות ופספוס של דדליינים","עושה שלבים בלי סדר הגיוני","מתחיל בלי לדעת איך ממשיכים","נמנע ממשימות עם הרבה שלבים"],
+  ["עומד בזמנים","יודע מה השלבים ומה קודם, ומבצע אותם ברצף הגיוני ויעיל","חושב מראש על כל מה שצריך"],
+  ["להסתכל על המשימה ממבט על, ולרשום מה צריך: ציוד, שלבים, זמן, מקום","להתאמן על תכנון של דברים שאני אוהב","שגרה קבועה לדברים שחוזרים כל יום"],
+  "לפני המקצה מתכננים איפה לבלום ואיפה לעקוף.",
+  "לפני שיוצאים, מכירים את המסלול ויודעים איפה כל פנייה.","חושבים מראש מה עושים, באיזה סדר ומה צריך."],
+ ["להישאר ערניים ומרוכזים לאורך פעילות ארוכה.",
+  ["לא מסיים משימות","מתנתק באמצע שיחה או שיעור","מפהק, בוהה, משחק בחפצים","זז הרבה כדי להישאר ער"],
+  ["מסיים משימות עד הסוף","נשאר בשיחה ולא ״נעלם״","מתמיד גם בדברים שגרתיים","נשאר ממוקד במשימה למרות הסחות"],
+  ["לפרק משימה ארוכה לחלקים קצרים","הפסקה קצרה ומתוכננת","משימות קשות בשעות שאני הכי ערני"],
+  "מרוכזים גם בהקפה האחרונה, לא רק בראשונה.",
+  "הדלק מחזיק את המכונית עד קו הסיום.","הקשב שמחזיק אותי מרוכז עד סוף המשימה."],
+ ["להכין מראש את כל הציוד ולשמור על סביבה מסודרת.",
+  ["מאבד ציוד: בגדים, עטים, מטען","תיק מבולגן","חדר ושולחן מבולגנים","קשה לאסוף ולסדר בסוף פעילות"],
+  ["יודע איפה הדברים שלו","מגיע עם כל הציוד","מסדר אחרי שמסיים","שומר על סביבת עבודה מסודרת"],
+  ["מקום קבוע לכל דבר","פחות דברים מיותרים מסביב","לתרגל סידור קצר עד שהוא אוטומטי"],
+  "מכוונים מושב והגה לפני הזינוק.",
+  "בפיט סטופ כל כלי במקום שלו, והכל מוכן מראש.","הציוד שלי מסודר, ואני מגיע מוכן."],
+ ["לזכור את הפרטים שצריך למשימה ולהשתמש בהם כדי לסיים אותה.",
+  ["שוכח ציוד וחפצים","מבצע רק חלק מההוראות","מתבלבל במשימות של כמה שלבים","טעויות בחישובים"],
+  ["זוכר מה ביקשו ממנו ועושה הכל","עוקב אחרי משחק עם חוקים מורכבים","מבצע משימה של כמה שלבים ברצף"],
+  ["לבקש הוראה אחת או שתיים בכל פעם","תזכורות בטלפון או בכתב","רשימות בדיקה לדברים חשובים"],
+  "זוכרים את הטיפ של מדריך הסימולטור בכל הקפה.",
+  "ה־GPS זוכר את הדרך בזמן שאתה נוהג.","מחזיקים בראש הוראות ופרטים בזמן שעושים משהו אחר."],
+ ["לבדוק את מה שעשיתי ואת התוצאה, ולתקן כדי שייצא טוב יותר.",
+  ["עונה רק על חלק מהשאלות","טעויות כמו מלח במקום סוכר","לא שם לב להופעה: כתמים, כפתורים","לא שם לב שמפריע או פוגע באחרים"],
+  ["בודק לפני שמגיש","שם לב לטעות ומתקן, ולומד גם מהצלחות","שם לב איך אחרים מגיבים אליו","שם לב ממבט על לפעולות שלו ולתוצאות שלהן"],
+  ["לעצור מדי פעם ולבדוק: מה אני עושה עכשיו, ואיך זה משפיע?","לכתוב שלבים חשובים במקום בולט","לשאול: ״זה בסדר מבחינתך?״"],
+  "זמן ההקפה עלה? בודקים למה ומתקנים.",
+  "הלוח מראה מהירות וזמני הקפה, כדי שאפשר יהיה לתקן.","בודקים את עצמי תוך כדי: מה אני עושה, ואיך זה משפיע."],
+ ["להניע את עצמי למשימה ולהמשיך להשקיע בה, גם כשהיא ארוכה, קשה, או לא הולכת כמו שרציתי.",
+  ["מוותר ברגע שמשהו קשה","עושה ״בערך״ ומגיש בלי להשקיע","מתעייף מהר ממשימות שדורשות מאמץ","אחרי ציון רע: ״אין טעם לנסות״"],
+  ["ממשיך לעבוד גם כשהמשימה משעממת או קשה","אחרי כישלון, מנסה שוב","משקיע גם כשהתוצאה לא מגיעה מיד","מסיים את מה שהתחיל, גם כשנמאס"],
+  ["לזכור למה זה חשוב לי","מטרה קטנה וקרובה במקום גדולה ורחוקה","לשים לב למאמץ שהשקעתי, לא רק לתוצאה"],
+  "גם אחרי תאונה או מקום אחרון, נוהגים עד קו הסיום.",
+  "הטורבו נותן דחיפה לכל המנוע, לא לחלק אחד.","הכוח להמשיך להתאמץ גם כשקשה או משעמם. הוא עוזר לכל התפקודים."]
+];
+const CHECK=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const todayStr=()=>new Date().toLocaleDateString("he-IL");
+/* enu-brief: {d: תאריך, sel: מה בתדריך (["open"] מפגש פתיחה, או מספרי תפקודים, 9 = טורבו), fi: איזה מהם, step: מסך,
+   a: התשובות לכל נושא, tips: הטיפ שנבחר לכל תפקוד {t, d}}. ביום חדש מתחילים מחדש */
+const bFresh=()=>({d:todayStr(),sel:null,fi:0,step:1,a:{},tips:{},today:null,applied:""});
+const okSel=s=>Array.isArray(s)&&s.length>0&&s.length<=2&&s.every(x=>x==="open"||(Number.isInteger(x)&&x>=0&&x<=9));
+let B=bFresh(),BREV=false;                       /* BREV: הטיפים נחשפו הרגע (אנימציה פעם אחת) */
+try{const b=JSON.parse(localStorage.getItem("enu-brief")||"null");
+ if(b&&typeof b==="object"){if(b.d===todayStr()){B=Object.assign(bFresh(),b);if(!okSel(B.sel))B.sel=null}else if(b.tips&&typeof b.tips==="object")B.tips=b.tips}}catch(e){}
+const bSave=()=>{try{localStorage.setItem("enu-brief",JSON.stringify(B))}catch(e){}};
+const bA=k=>B.a[k]||(B.a[k]={bad:[],good:[],idea:"",open:false,tip:null,seen:[],cur:null});
+const bSteps=()=>B.sel&&B.sel[0]==="open"?4:5;
+const briefTip=k=>{const t=B.tips[k];return t&&t.d===todayStr()?t.t:""};
+/* הטיפ מהתדריך של היום לתפקוד שבכרטיס (ואם התדריך היה על הטורבו, הטיפ של הטורבו) */
+const cardTip=()=>(S.fn!=null&&briefTip(S.fn))||briefTip(9);
+const helpList=()=>[S.helpTip?cardTip():"",...S.help.map(i=>HELP[i]),S.helpOwn.trim()].filter(Boolean);
+const eb=k=>`תדריך · ${k===9?"הטורבו":F[k][0]}${B.sel.length>1?` · ${B.fi+1} מתוך ${B.sel.length}`:""}`;
+const bnav=ok=>`<div class="nav">${B.fi===0&&B.step===1?"<span></span>":`<button class="btn ghost" data-bs="-1">חזרה</button>`}<button class="btn" data-bs="1" ${ok?"":"disabled"}>המשך</button></div>`;
+const bOther=`<button class="linkbtn" data-bsel="">לבחור תדריך אחר</button>`;
+const todayName=t=>t[0]==="open"?"מפגש פתיחה":t.map(x=>x===9?"הטורבו":F[x][0]).join(" ו");
+
+/* התדריך של היום מהגיליון (התא בלשונית "היום"). המנחה קובע: כשהתא משתנה, התדריך מתחלף פעם אחת,
+   ואם הנער רק פתח את האתר (כרטיס ריק), הוא מגיע ישר לתדריך */
+async function pullToday(){
+ let r;try{r=await post({action:"today"})}catch(e){return}
+ if(!r||!r.ok||B.d!==todayStr())return;
+ const t=okSel(r.today)?r.today:null,key=JSON.stringify(t);
+ B.today=t;
+ if(t&&B.applied!==key){
+  B.applied=key;B.sel=t.slice();B.fi=0;B.step=1;BREV=false;bSave();
+  if(S.step===0&&S.fn==null&&!S.result)S.step=12;
+  if(S.step===12)render();return}
+ bSave();if(S.step===12&&!B.sel)render()}
+
+function bHome(){
+ const t=B.today;
+ return `<p class="eyebrow">תדריך</p><h1>התדריך של היום</h1>
+ <p class="sub">לפני שעולים על הסימולטור, מכירים את התפקוד שעליו מתאמנים היום.${t?"":" בוחרים את מה שהמנחה אמר."}</p>
+ ${t?`<button class="btn wide" style="margin:0 0 22px" data-bsel="today">התדריך של היום: ${todayName(t)}</button><h2 class="gsec" style="margin-top:0">תדריך אחר</h2>`:""}
+ <div class="panel"><button class="btn${t?" ghost":""} wide" style="margin-top:0" data-bsel="open">מפגש פתיחה</button>
+ <div class="grid" style="margin-top:14px">${F.slice(0,9).map((f,i)=>`<button class="tile" data-bsel="${i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}
+ <button class="tile" data-bsel="9" style="grid-column:1/-1"><b>הטורבו</b><span>גיוס מאמץ · לא עוד תפקוד, הכוח שעוזר לכולם</span></button></div></div>`}
+
+/* מסך 1: מכירים את זה? כרטיס אחד בכל פעם, ובסוף סיכום שאפשר לשנות */
+function b1(k){
+ const a=bA(k),L=BR[k][1],j=L.findIndex((_,x)=>a.bad[x]==null);let body;
+ if(j!==-1)body=`<div class="bq"><p class="n">${j+1} מתוך ${L.length}</p><p class="t">${L[j]}</p>
+  <div class="nav"><button class="btn yes" data-bb="${j}:1">קורה לי</button><button class="btn ghost" data-bb="${j}:0">לא ממש</button></div></div>
+  <div class="bdots" aria-hidden="true">${L.map((_,x)=>`<i class="${a.bad[x]===1?"on":a.bad[x]===0?"no":""}"></i>`).join("")}</div>`;
+ else{const n=a.bad.filter(v=>v===1).length;
+  body=`<div class="panel p"><div class="blist">${L.map((t,x)=>`<button class="bitem" data-bt="${x}" aria-pressed="${a.bad[x]===1}" style="--c:var(--pink)"><span class="mk">${a.bad[x]===1?CHECK:""}</span><span>${t}</span></button>`).join("")}</div>
+  <p class="bmsg">${n?`קורה לך ב־${n} מתוך ${L.length}. בדיוק על זה מתאמנים.`:"נשמע שאצלך זה כבר עובד לא רע."}</p><p class="note" style="text-align:center">אפשר לשנות בנגיעה.</p></div>`}
+ return `<p class="eyebrow">${eb(k)}</p><h1>מכירים את זה?</h1>
+ <p class="sub">${k===9?"רגעים שקורים להרבה אנשים, כשנגמר הכוח להתאמץ.":"רגעים שקורים להרבה אנשים."} קורה לי, או לא ממש? אף אחד לא רואה את התשובות חוץ ממך.</p>
+ ${body}${bnav(j===-1)}${bOther}`}
+
+/* מסך 2: יש לזה שם. החלק של התפקוד נדלק במכונית (אותו אולם כמו במוסך) */
+function b2(k){
+ const tb=k===9;
+ return `<p class="eyebrow">${tb?"לא עוד תפקוד: הכוח שעוזר לכולם":`תפקוד ${k+1} מתוך 9`}</p><h1>${tb?"הטורבו":F[k][0]}</h1><p class="bnick">${tb?"גיוס מאמץ":F[k][1]}</p>
+ <p class="bdef">${BR[k][0]}</p>
+ <div class="gstage bstage"><svg id="bsv" viewBox="0 0 700 300" role="img" aria-label="${PARTS[k][0]} במכונית">${stageSvg()}</svg></div>
+ <div class="bcar"><p><b>במכונית:</b> ${BR[k][5]}</p><p><b>בראש:</b> ${BR[k][6]}</p></div>
+ ${tb?`<p class="bnote">הטורבו הוא לא אחד מתשעת התפקודים. הוא נותן כוח לכולם: בלי מאמץ, גם הבלם הכי טוב או המפה הכי מדויקת לא יעזרו.</p>`:""}
+ ${bnav(true)}${bOther}`}
+function bMount(){
+ const sv=$("bsv");if(!sv)return;const k=B.sel[B.fi];
+ for(const g of sv.querySelectorAll(".pt")){const on=+g.dataset.k===k;g.classList.toggle("on",on);g.classList.toggle("miss",!on)}
+ for(const g of sv.querySelectorAll(".ptag"))g.classList.toggle("on",+g.dataset.k===k);
+ for(const t of sv.querySelectorAll(".rnum"))t.textContent=G.num||"?";
+ const[cx,cy]=ANCH[k],w=420,h=w*3/7,to=[Math.max(0,Math.min(700-w,cx-w/2)),Math.max(0,Math.min(300-h,cy-h/2)),w,h],from=[0,0,700,300];
+ if(RM){sv.setAttribute("viewBox",to.join(" "));return}
+ const t0=performance.now()+400,D=1100,st=t=>{const p=Math.max(0,Math.min(1,(t-t0)/D)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  sv.setAttribute("viewBox",from.map((v,i)=>(v+(to[i]-v)*e).toFixed(2)).join(" "));if(p<1&&sv.isConnected)requestAnimationFrame(st)};
+ requestAnimationFrame(st)}
+
+/* מסך 3: כשזה עובד. נוגעים במה שכבר קורה לי לפעמים (לא חובה) */
+function b3(k){
+ const a=bA(k),n=a.good.filter(Boolean).length;
+ return `<p class="eyebrow">${eb(k)}</p><h1>כשזה עובד</h1><p class="sub">ככה זה נראה כשזה עובד. נוגעים במה שכבר קורה לי לפעמים.</p>
+ <div class="panel"><div class="blist">${BR[k][2].map((t,x)=>`<button class="bitem" data-bg="${x}" aria-pressed="${!!a.good[x]}" style="--c:var(--teal)"><span class="mk">${a.good[x]?CHECK:""}</span><span>${t}</span></button>`).join("")}</div>
+ ${n?`<p class="bmsg" style="color:var(--teal)">יש לך כבר ${n===1?"דבר אחד":n+" דברים"} שעובדים. על זה בונים.</p>`:""}</div>${bnav(true)}${bOther}`}
+
+/* מסך 4: מה לדעתך יעזור? קודם הרעיון של הנער, אחר כך הטיפים, ובוחרים טיפ אחד להיום */
+function b4(k){
+ const a=bA(k),T=BR[k][3],idea=a.idea.trim();
+ let body;
+ if(!a.open)body=`<p class="sub">לפני שמסתכלים בטיפים: מה עוזר לך, או מה יכול לעזור?</p>
+  <div class="panel o"><label for="bidea" style="margin-top:0">הרעיון שלי</label><input type="text" id="bidea" value="${esc(a.idea)}" placeholder="לא חובה" autocomplete="off">
+  <button class="btn wide" id="bopen">${idea?"ועכשיו, הטיפים":"אין לי רעיון. לראות טיפים"}</button></div>`;
+ else body=`<p class="sub">איזה טיפ אני מנסה היום במקצה? בוחרים אחד.</p>
+  <div class="panel o"><div class="opts">${idea?`<button class="opt" data-btip="-1" aria-pressed="${a.tip===-1}"><b>הרעיון שלי:</b> ${esc(idea)}</button>`:""}
+  ${T.map((t,x)=>`<button class="opt${BREV?" rev":""}" data-btip="${x}" aria-pressed="${a.tip===x}" style="animation-delay:${x*180}ms">${t}</button>`).join("")}</div></div>`;
+ return `<p class="eyebrow">${eb(k)}</p><h1>מה לדעתך יעזור?</h1>${body}${bnav(a.tip!=null)}${bOther}`}
+
+/* מסך 5: בסימולטור. ומשם לכרטיס, עם התפקוד כבר בחור */
+function b5(k){
+ const tip=briefTip(k),last=B.fi===B.sel.length-1;let act;
+ if(!last){const nx=B.sel[B.fi+1];act=`<button class="btn wide" data-bs="1">לתדריך הבא: ${nx===9?"הטורבו":F[nx][0]}</button>`}
+ else{const fns=B.sel.filter(x=>x!=="open"&&x<9);
+  act=fns.length>1?`<p class="pf-q" style="text-align:center;margin:20px 0 10px">על מה אני מתאמן במקצה?</p><div class="opts">${fns.map(x=>`<button class="btn" data-bcard="${x}">${F[x][0]}</button>`).join("")}</div>`
+   :`<button class="btn wide" data-bcard="${fns.length?fns[0]:""}">ממלאים כרטיס</button>`}
+ return `<p class="eyebrow">${eb(k)}</p><h1>בסימולטור</h1>
+ <div class="panel p"><p class="bsim">${BR[k][4]}</p>${tip?`<p class="bmytip">הטיפ שלי להיום: <b>${esc(tip)}</b></p>`:""}</div>
+ ${k===9?`<p class="note" style="text-align:center">בכל כרטיס נשאל: הפעלתי טורבו במקצה?</p>`:""}
+ ${act}<div class="nav"><button class="btn ghost" data-bs="-1">חזרה</button><span></span></div>${bOther}`}
+
+/* מפגש פתיחה: המנהל של המוח, מפת התפקודים, הטורבו, ואז מיפוי ההתחלה בפרופיל */
+function o1(){
+ return `<p class="eyebrow">מפגש פתיחה</p><h1>המנהל של המוח</h1>
+ <p class="bdef">התפקודים הניהוליים עוזרים לנו לנהל את עצמנו: להגיע למטרה, לפתור בעיות ולהתמודד עם משימות חדשות ומורכבות.</p>
+ <div class="panel"><p class="pf-q" style="text-align:center">מה המנהל של המוח מנהל?</p>
+ <div class="bchip3"><span style="color:var(--teal)">מחשבות</span><span style="color:var(--pink);animation-delay:.3s">רגשות</span><span style="color:var(--gold);animation-delay:.6s">התנהגות</span></div>
+ <p class="note" style="text-align:center">התפקודים הניהוליים ממשיכים להתפתח עד אמצע שנות ה־20, ומושפעים ממה שקורה סביבנו ובתוכנו. כלומר: אפשר לאמן אותם.</p></div>
+ ${bnav(true)}${bOther}`}
+function o2(){
+ const a=bA("open");
+ return `<p class="eyebrow">מפגש פתיחה</p><h1>תשעה תפקודים, שפה אחת</h1><p class="sub">לכל תפקוד יש חלק במכונית. נוגעים בכל אחד כדי להכיר אותו.</p>
+ <div class="panel"><div class="grid bmap">${F.slice(0,9).map((f,i)=>{const op=a.cur===i;
+  return `<button class="tile" data-bmap="${i}" aria-expanded="${op}" style="--c:${COL[i]}"><span class="bmi">${icon(i,COL[i],22)}<b>${f[0]}</b></span><span>${f[1]} · ${PARTS[i][0]}</span>${op?`<span class="ex">${PQ[i][0]}</span>`:""}</button>`}).join("")}</div>
+ <p class="bmsg">הכרת ${a.seen.length} מתוך 9</p></div>${bnav(true)}${bOther}`}
+function o3(){
+ return `<p class="eyebrow">מפגש פתיחה</p><h1>והטורבו?</h1>
+ <div class="panel" style="text-align:center"><div class="disc" style="--c:${COL[9]}">${icon(9,"#1B0A33",78)}</div>
+ <p class="bdef">גיוס מאמץ, הטורבו, הוא <b>לא</b> עוד תפקוד. הוא הכוח שעוזר לכל תשעת התפקודים לעבוד: להמשיך להתאמץ ולהשקיע גם כשמשהו קשה או משעמם.</p>
+ <p class="note" style="margin:0">בכל כרטיס נשאל: הפעלתי טורבו במקצה? מי שמפעיל מקבל את מנוע הטורבו למוסך.</p></div>
+ ${bnav(true)}${bOther}`}
+function o4(){
+ return `<p class="eyebrow">מפגש פתיחה</p><h1>ועכשיו: הפרופיל שלי</h1>
+ <p class="sub">איך עובד המנהל של המוח שלי? ממפים את תשעת התפקודים, כדי שבסוף התהליך נוכל לראות מה השתנה.</p>
+ ${PR.start?`<div class="panel"><p style="margin:0">כבר מילאת מיפוי התחלה ב־${esc(PR.start.date)}.</p></div><button class="btn wide" data-bprof="1">לפרופיל שלי</button>`
+  :`<button class="btn wide" data-bprof="1">למיפוי ההתחלה</button>`}
+ <div class="nav"><button class="btn ghost" data-bs="-1">חזרה</button><span></span></div>${bOther}`}
+
+function briefHtml(){
+ if(!B.sel)return bHome();
+ const k=B.sel[B.fi],s=Math.min(Math.max(B.step||1,1),bSteps());
+ return k==="open"?[o1,o2,o3,o4][s-1]():[b1,b2,b3,b4,b5][s-1](k)}
+
+function bMove(d){
+ let s=B.step+d;
+ if(s<1){if(B.fi>0){B.fi--;s=bSteps()}else s=1}
+ else if(s>bSteps()){if(B.fi<B.sel.length-1){B.fi++;s=1}else s=bSteps()}
+ B.step=s;BREV=false;bSave();render();window.scrollTo(0,0)}
+
+/* מהתדריך לכרטיס: התפקוד כבר בחור. כרטיס שבאמצע, אחרי מקצה, לא נוגעים בו */
+function toCard(fn){
+ const c=S.cs||0;
+ if(c>=3&&c<=5&&!S.result){S.step=c}
+ else{
+  if(c===6||S.result){const nm=S.name;S=fresh();S.name=nm}
+  if(fn!=null&&S.fn!==fn){S.fn=fn;S.goals=[];S.own=""}
+  S.step=fn!=null&&nick(S.name)?1:0}
+ render();window.scrollTo(0,0)}
+
+function bClick(b){
+ const ds=b.dataset,k=B.sel?B.sel[B.fi]:null;
+ if(ds.bsel!=null){const v=ds.bsel;B.sel=v===""?null:v==="today"?(B.today||[]).slice():[v==="open"?"open":+v];if(B.sel&&!B.sel.length)B.sel=null;B.fi=0;B.step=1;BREV=false;bSave();render();window.scrollTo(0,0);return}
+ if(ds.bs!=null){bMove(+ds.bs);return}
+ if(ds.bprof){if(!PR.start&&!PR.draft)PR.draft={mode:"start",step:1,last:1,r:Array(9).fill(0),turbo:0,th:[],str:null,goal:null,auto:true};PR.view=null;pfSave();goTab("profile");return}
+ if(ds.bcard!=null){toCard(ds.bcard===""?null:+ds.bcard);return}
+ if(k==null)return;const a=bA(k);
+ if(ds.bb){const[j,v]=ds.bb.split(":").map(Number);a.bad[j]=v}
+ else if(ds.bt!=null){const x=+ds.bt;a.bad[x]=a.bad[x]===1?0:1}
+ else if(ds.bg!=null){const x=+ds.bg;a.good[x]=!a.good[x]}
+ else if(b.id==="bopen"){a.open=true;BREV=true}
+ else if(ds.btip!=null){const x=+ds.btip;a.tip=x;B.tips[k]={t:x===-1?a.idea.trim():BR[k][3][x],d:todayStr()};BREV=false}
+ else if(ds.bmap!=null){const i=+ds.bmap;a.cur=a.cur===i?null:i;if(!a.seen.includes(i))a.seen.push(i)}
+ else return;
+ bSave();render()}
+
 function profileHtml(){
  const d=PR.draft;
  if(PR.view&&PR[PR.view])return pfView(PR.view);
@@ -902,6 +1172,7 @@ function render(){
   h=`${garageHtml()}${nav(null,0,true,"חזרה לכרטיס")}
   ${CODE?`<button class="linkbtn" id="gout">זה לא המוסך שלי</button>`:`<button class="linkbtn" data-go="8">לשמור את המוסך אצל המנחה</button>`}`;FLASH=""}
  else if(S.step===11){h=profileHtml();PFLASH=false}
+ else if(S.step===12){h=briefHtml()}
  else if(S.step===8){
   h=`<p class="eyebrow">לפני שמתחילים</p><h1>המוסך שלי</h1><p class="sub">על כל כרטיס שממלאים מקבלים חלק למכונית. המוסך נשמר אצל המנחה, כדי שהמכונית לא תלך לאיבוד גם כשמחליפים טלפון.</p>
   <div class="panel"><div class="opts"><button class="btn" data-go="9">פותחים מוסך חדש</button><button class="btn ghost" data-go="10">כבר יש לי מוסך</button></div></div>
@@ -937,15 +1208,16 @@ function render(){
   <div class="chips" role="group" aria-labelledby="tq">${TURBO.map((x,i)=>`<button class="chipb" data-turbo="${i}" aria-pressed="${S.turbo===i}">${x}</button>`).join("")}</div></div></div>
   ${nav(2,4,S.rate>0&&S.turbo!=null)}`}
  else if(S.step===4){
+  const bt=cardTip();
   h=`<p class="eyebrow">אחרי המקצה · שלב 4</p><h1>מה עזר לי?</h1><p class="sub">אפשר לבחור כמה.</p>
-  <div class="panel p"><div class="chips">${HELP.map((x,i)=>`<button class="chipb" data-help="${i}" aria-pressed="${S.help.includes(i)}">${x}</button>`).join("")}</div>
+  <div class="panel p">${bt?`<p class="note" style="margin:0 0 8px">הטיפ שבחרתי בתדריך:</p><div class="chips" style="margin-bottom:14px"><button class="chipb" data-helptip="1" aria-pressed="${!!S.helpTip}">${esc(bt)}</button></div>`:""}<div class="chips">${HELP.map((x,i)=>`<button class="chipb" data-help="${i}" aria-pressed="${S.help.includes(i)}">${x}</button>`).join("")}</div>
   <label for="ho">משהו אחר שעזר</label><input type="text" id="ho" value="${esc(S.helpOwn)}" placeholder="לא חובה"></div>${nav(3,5,true)}`}
  else if(S.step===5){
   h=`<p class="eyebrow">אחרי המקצה · שלב 5</p><h1>איפה זה יעזור לי מחוץ לסימולטור?</h1><p class="sub">${fn[0]} עובד גם בחיים. איפה?</p>
   <div class="panel"><div class="chips">${WHERE.map((x,i)=>`<button class="chipb" data-where="${i}" aria-pressed="${S.where.includes(i)}">${x}</button>`).join("")}</div>
   <label for="wt">משפט אחד: מתי זה יכול לעזור לי?</label><input type="text" id="wt" value="${esc(S.whereTxt)}" placeholder="למשל: כשמישהו מעצבן אותי בהפסקה"></div>${nav(4,6,S.where.length>0,"סיום")}`}
  else{
-  const helps=[...S.help.map(i=>HELP[i]),S.helpOwn.trim()].filter(Boolean).join(", ")||"—";
+  const helps=helpList().join(", ")||"—";
   const R2=S.result||{};const pi=S.fn;
   const rw=`<div class="panel reward" style="border-color:${COL[pi]}"><div class="big">${icon(pi,COL[pi],48)}</div>${R2.newPart?`<h2>קיבלת חלק חדש: ${PARTS[pi][0]}!</h2>`:`<h2>${PARTS[pi][0]} כבר במוסך שלך</h2><p>כדי להשיג חלק חדש, נסו בפעם הבאה להתאמן על תפקוד אחר.</p>`}
   ${R2.first?`<p>פעם ראשונה ב${fn[0]}. מכאן מודדים שיפור.</p>`:R2.pb?`<p class="pb">שיא אישי חדש ב${fn[0]}! עלית מ־${R2.prev} ל־${S.rate}</p>`:S.rate===R2.prev?`<p>השתווית לשיא שלך ב${fn[0]}: ${R2.prev} מתוך 5</p>`:`<p>השיא שלך ב${fn[0]} הוא ${R2.prev} מתוך 5. בפעם הבאה אפשר לנסות לשבור אותו.</p>`}</div>`
@@ -964,16 +1236,17 @@ function render(){
   <button class="linkbtn" id="togarage">למוסך שלי · ${G.parts.length} מתוך 10 חלקים</button>`;
   if(pend().length)h=h.replace(`<p class="eyebrow" style="margin-top:18px">`,`<button class="btn wide" id="togarage2">${pend().length>1?"החלקים מחכים לך במוסך":"החלק מחכה לך במוסך"}</button><p class="eyebrow" style="margin-top:18px">`)}
  app.innerHTML=h;save();
- const cur=S.step<=6?"card":S.step===11?"profile":"garage";
+ const cur=S.step<=6?"card":S.step===11?"profile":S.step===12?"brief":"garage";
  for(const t of document.querySelectorAll(".tab")){const on=t.dataset.tab===cur;if(on)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
  tabDot();
  if(S.step===7)gMount();
+ if(S.step===12)bMount();
 }
 
-/* לשוניות: כרטיס, מוסך, פרופיל. הכרטיס נשאר באותו שלב שבו עזבו אותו (S.cs) */
+/* לשוניות: תדריך, כרטיס, מוסך, פרופיל. הכרטיס נשאר באותו שלב שבו עזבו אותו (S.cs) */
 function goTab(t){
  if(S.step<=6)S.cs=S.step;
- S.step=t==="card"?S.cs||0:t==="profile"?11:7;
+ S.step=t==="card"?S.cs||0:t==="profile"?11:t==="brief"?12:7;
  render();window.scrollTo(0,0)}
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)goTab(b.dataset.tab)});
 $("crate").addEventListener("click",crateOpen);
@@ -987,10 +1260,12 @@ app.addEventListener("click",e=>{
  if(e.target.closest("#togarage,#togarage2")){goTab("garage");return}
  const b=e.target.closest("button,[data-r]");if(!b)return;
  if(S.step===11){pfClick(b);return}
+ if(S.step===12){bClick(b);return}
  if(b.dataset.fn!=null){const i=+b.dataset.fn;if(S.fn!==i){S.fn=i;S.goals=[]}render();return}
  if(b.dataset.goal!=null){const g=+b.dataset.goal;if(S.goals.includes(g))S.goals=S.goals.filter(x=>x!==g);else if(S.goals.length<2)S.goals=[...S.goals,g];else{const c=app.querySelector(".count");if(c)c.textContent="אפשר לבחור עד 2. מורידים אחת כדי לבחור אחרת.";return}render();if(g===-1&&S.goals.includes(-1))document.getElementById("own").focus();return}
  if(b.dataset.r){S.rate=+b.dataset.r;render();return}
  if(b.dataset.turbo!=null){S.turbo=+b.dataset.turbo;render();return}
+ if(b.dataset.helptip){S.helpTip=!S.helpTip;render();return}
  if(b.dataset.help!=null){const i=+b.dataset.help;S.help=S.help.includes(i)?S.help.filter(x=>x!==i):[...S.help,i];render();return}
  if(b.dataset.where!=null){const i=+b.dataset.where;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];render();return}
  if(b.dataset.go!=null){const to=+b.dataset.go;
@@ -1002,7 +1277,7 @@ app.addEventListener("click",e=>{
    if(S.result.newPart)addPend(i);if(S.result.newTurbo)addPend(TURBO_I);    /* החלקים מחכים בקופסה במוסך */
    const ts=Date.now();S.result.id=newId();S.result.sync="sending";
    saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
-    help:[...S.help.map(k=>HELP[k]),S.helpOwn.trim()].filter(Boolean).join(", "),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
+    help:helpList().join(", "),tip:cardTip(),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
     turbo:TURBO[S.turbo]||"",newPart:S.result.newPart,pb:S.result.pb,newTurbo:S.result.newTurbo}}]);
    S.step=to;render();window.scrollTo(0,0);flush();return}
   if(to===9||to===10){GF.msg="";if(!GF.nick)GF.nick=S.name}
@@ -1010,12 +1285,13 @@ app.addEventListener("click",e=>{
  if(b.dataset.num!=null){let n=(parseInt(GF.num,10)||0)+ +b.dataset.num;if(n<1)n=99;if(n>99)n=1;GF.num=String(n);   /* + / − של מספר המירוץ, מסתובב בין 1 ל־99 */
   const i=$("gnum");if(i)i.value=GF.num;$("gnumPrev").textContent=GF.num;return}
  if(b.id==="gcreate"||b.id==="gfind"){if(!GF.busy)garageCode(b.id==="gcreate");return}
- if(b.id==="glater"){setLater();goTab("card");return}
+ if(b.id==="glater"){setLater();goTab(B.today&&S.fn==null&&!S.result?"brief":"card");return}   /* יש תדריך היום? מתחילים בו */
  if(b.id==="gout"){CODE=null;saveCode();setG({},true);gReset();PR={start:null,end:null,draft:null,view:null};pfSave();S.name="";S.step=8;render();window.scrollTo(0,0);return}
  if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
 });
 app.addEventListener("input",e=>{
  const id=e.target.id,v=e.target.value;
+ if(id==="bidea"){const k=B.sel&&B.sel[B.fi];if(k==null)return;bA(k).idea=v;bSave();const o=$("bopen");if(o)o.textContent=v.trim()?"ועכשיו, הטיפים":"אין לי רעיון. לראות טיפים";return}
  if(GF.msg&&/^g(nick|pin|num)$/.test(id)){GF.msg="";const m=$("gmsg");if(m)m.textContent=""}   /* מתקנים: ההודעה הקודמת נעלמת */
  if(id==="gnick"){GF.nick=v;return}
  if(id==="gpin"){GF.pin=v.replace(/\D/g,"").slice(0,4);if(e.target.value!==GF.pin)e.target.value=GF.pin;return}
@@ -1030,6 +1306,7 @@ if(S.step>=8&&S.step<=10){GF.nick=S.name}               /* חזרה למסך ק�
 if(!CODE&&!LATER&&S.step===0)S.step=8;                   /* פתיחה ראשונה: מסך המוסך */
 render();
 flush().then(pull);                        /* שולחים כרטיסים שחיכו בתור, ואז מעדכנים את המוסך מהגיליון */
+pullToday();                               /* התדריך של היום, לפי התא בגיליון */
 window.addEventListener("online",flush);   /* וגם ברגע שהאינטרנט חוזר */
 }
 </script>
