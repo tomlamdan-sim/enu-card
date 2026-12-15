@@ -51,6 +51,9 @@ input::placeholder{color:#cdb8e0aa}
 .gauge{display:block;width:100%;max-width:440px;margin:0 auto}
 .gauge .seg{cursor:pointer;transition:opacity .2s}
 .rate{text-align:center;font-weight:900;font-size:28px;margin:4px 0 0;min-height:40px;color:var(--gold)}
+.turbo{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff22;text-align:center}
+.tq{font-weight:800;font-size:20px;margin:0}.th{color:var(--soft);font-size:15px;margin:2px 0 12px}
+.turbo .chips{justify-content:center}.turbo .chipb{min-width:56px;text-align:center}
 .summary dl{margin:0;display:grid;gap:12px}.summary dt{color:var(--teal);font-weight:700;font-size:15px}.summary dd{margin:0;font-size:18px}
 .btn.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:20px;background:#25D366;color:#0B2E1A;box-shadow:0 0 22px #25D36655}
 .garage{margin-top:14px}.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.ghead b{font-size:20px}.ghead span{color:var(--gold);font-weight:700}
@@ -86,25 +89,31 @@ const F=[
  ["יזימה","כפתור הסטרט",["מתחיל את המקצה בלי שיזכירו לי","מתכונן לבד: מושב, הגה, אוזניות","שואל את המדריך כשמשהו לא ברור","מציב לעצמי מטרה בלי שהמדריך מבקש","מנסה לעקוף כשיש הזדמנות"]],
  ["ויסות רגשי","טמפרטורת המנוע",["אחרי טעות נושם וממשיך, בלי לנהוג בעצבים","מסיים את המקצה גם כשהוא לא הולך טוב","שם לב מתי אני מתחיל להתחמם, ונרגע","לא מאשים את המשחק או אחרים כשמשהו לא הולך","נשאר רגוע כשמישהו עוקף אותי"]],
  ["תכנון וארגון","תוכנית המירוץ",["מתכנן מראש איפה לבלום ואיפה לעקוף","בוחר אסטרטגיה למקצה ונצמד אליה","מחלק את המקצה לחלקים עם מטרה לכל חלק","לומד את המסלול לפני שנוהג מהר","מחליט מראש מה אני עושה אם אני מאבד שליטה"]],
- ["קשב מתמשך","מכל הדלק",["שומר על ריכוז עד ההקפה האחרונה","לא מתפזר כשיש רעש או הסחות מסביב","שומר על אותה רמה בכל ההקפות","שם לב לכל נקודת בלימה במסלול","לא מסתכל על אחרים בזמן שאני נוהג"]],
+ ["קשב מתמשך","מיכל הדלק",["שומר על ריכוז עד ההקפה האחרונה","לא מתפזר כשיש רעש או הסחות מסביב","שומר על אותה רמה בכל ההקפות","שם לב לכל נקודת בלימה במסלול","לא מסתכל על אחרים בזמן שאני נוהג"]],
  ["התארגנות עם חפצים","הפיט סטופ",["מכוון מושב, הגה ודוושות לפני הזינוק","מחזיר את הציוד למקום בסוף","מגיע לעמדה מוכן עם כל מה שצריך","שם את הטלפון במקום קבוע לפני המקצה","משאיר את העמדה מסודרת למי שבא אחריי"]],
  ["זיכרון עבודה","הנווט שבראש",["זוכר את הטיפ של המדריך בכל הקפה","זוכר את סדר הפניות במסלול","מבצע את כל ההוראות שקיבלתי לפני המקצה","זוכר את המטרה שבחרתי לאורך כל המקצה","זוכר באיזו פנייה טעיתי בהקפה הקודמת"]],
  ["בקרה וניטור","מסך הנתונים",["בודק את זמני ההקפה ומתקן","שם לב לטעות שחוזרת ומשנה משהו","שם לב איך הנהיגה שלי משפיעה על אחרים","שם לב כשאני נכנס מהר מדי לפנייה, ומתקן","בודק אחרי כל הקפה מה הלך טוב ומה פחות"]],
+ /* גיוס מאמץ (הטורבו) הוא לא תפקוד לבחירה אלא שאלה במסך הדירוג. נשאר כאן בשביל המוסך והגיליון */
  ["גיוס מאמץ","הטורבו",["מסיים את כל המקצה, גם כשהוא לא הולך טוב","ממשיך לתת את המקסימום גם במיקום נמוך","אחרי תאונה, חוזר ומנסה לשפר את ההקפה","נשאר עם אותה מטרה עד סוף המקצה","מנסה שוב פנייה שלא הצליחה לי"]]
 ];
-const PARTS=[["תיבת הילוכים","M6 4v16M12 4v16M18 4v8M6 12h12"],["בלמים","M12 3a9 9 0 1 0 0.01 0M12 9a3 3 0 1 0 0.01 0"],["מתנע","M12 3v8M7 6a8 8 0 1 0 10 0"],["מערכת קירור","M12 2v20M2 12h20M5 5l14 14M19 5L5 19"],["מפת מסלול","M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"],["מכל דלק","M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],["ארגז כלים","M3 9h18v11H3zM8 9V5h8v4M3 14h18"],["GPS","M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0.01 0"],["לוח מחוונים","M4 16a8 8 0 0 1 16 0M12 16l4-5"],["מנוע טורבו","M13 2L4 14h7l-1 8 9-12h-7z"]];
+const PARTS=[["תיבת הילוכים","M6 4v16M12 4v16M18 4v8M6 12h12"],["בלמים","M12 3a9 9 0 1 0 0.01 0M12 9a3 3 0 1 0 0.01 0"],["מתנע","M12 3v8M7 6a8 8 0 1 0 10 0"],["מערכת קירור","M12 2v20M2 12h20M5 5l14 14M19 5L5 19"],["מפת מסלול","M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"],["מיכל דלק","M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],["ארגז כלים","M3 9h18v11H3zM8 9V5h8v4M3 14h18"],["GPS","M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0.01 0"],["לוח מחוונים","M4 16a8 8 0 0 1 16 0M12 16l4-5"],["מנוע טורבו","M13 2L4 14h7l-1 8 9-12h-7z"]];
 const PCOL=["#22E5D4","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88"];
 const HELP=["נשימה","עצירה של שנייה לפני תגובה","תכנון מראש","דיבור עם עצמי","טיפ מהמדריך","הפסקה קצרה","להתמקד במטרה שבחרתי"];
 const WHERE=["בכיתה","בבית","עם חברים"];
 const RATE=["","עוד לא","קצת","חצי־חצי","די טוב","בול!"];
 const RCOL=["","#FF4D5E","#FF8C42","#FFD23F","#9BE15D","#22C55E"];
+const TURBO=["כן","קצת","לא"];
+const TURBO_I=9;                            /* מספר החלק "מנוע טורבו" */
+const turboOn=t=>t===0||t===1;              /* "כן" ו"קצת" נחשבים הפעלת טורבו */
+const turboTimes=n=>n>1?`הטורבו הופעל ${n} פעמים`:n===1?"הטורבו הופעל פעם אחת":"הטורבו עוד לא הופעל";
 const STEPS=6;
 const WA_NUMBER=""; /* מספר הוואטסאפ של המנחה בפורמט בינלאומי, למשל 972501234567. ריק = הנער בוחר למי לשלוח */
-const fresh=()=>({step:0,name:"",fn:null,goals:[],own:"",rate:0,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
+const fresh=()=>({step:0,name:"",fn:null,goals:[],own:"",rate:0,turbo:null,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem("enu-card")||"null");if(d&&typeof d==="object"&&Array.isArray(d.goals))S=Object.assign(fresh(),d)}catch(e){}
+if(S.fn===TURBO_I&&S.step<=5){S.fn=null;S.goals=[];S.step=0}   /* כרטיס ישן באמצע על "גיוס מאמץ": חוזרים לבחירת תפקוד */
 const save=()=>{try{localStorage.setItem("enu-card",JSON.stringify(S))}catch(e){}};
-let G={parts:[],best:{},cards:0};
+let G={parts:[],best:{},cards:0,turbo:0};
 try{const g=JSON.parse(localStorage.getItem("enu-garage")||"null");if(g&&Array.isArray(g.parts))G=Object.assign(G,g)}catch(e){}
 const saveG=()=>{try{localStorage.setItem("enu-garage",JSON.stringify(G))}catch(e){}};
 
@@ -139,7 +148,12 @@ try{const c=JSON.parse(localStorage.getItem("enu-code")||"null");if(c&&/^[0-9a-f
 const saveCode=()=>{try{CODE?localStorage.setItem("enu-code",JSON.stringify(CODE)):localStorage.removeItem("enu-code")}catch(e){}};
 let LATER=false;try{LATER=localStorage.getItem("enu-later")==="1"}catch(e){}
 const setLater=()=>{LATER=true;try{localStorage.setItem("enu-later","1")}catch(e){}};
-const setG=g=>{G={parts:Array.isArray(g.parts)?g.parts.map(Number):[],best:g.best||{},cards:+g.cards||0};saveG()};
+/* setG(מוסך מהגיליון, מוסך אחר?) — reset=true כשמחליפים מוסך, כדי שלא יישאר מידע מהמוסך הקודם */
+const setG=(g,reset)=>{
+ const old=reset?{parts:[],turbo:0}:G,parts=Array.isArray(g.parts)?g.parts.map(Number):[];
+ const legacy=g.turbo==null;                 /* גיליון שעוד לא מכיר טורבו: שומרים את הטורבו שבטלפון */
+ if(legacy&&old.parts.includes(TURBO_I)&&!parts.includes(TURBO_I))parts.push(TURBO_I);
+ G={parts:parts,best:g.best||{},cards:+g.cards||0,turbo:legacy?(+old.turbo||0):(+g.turbo||0)};saveG()};
 const nick=s=>String(s||"").trim().replace(/\s+/g," ");
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
 /* בפתיחה: מושכים את המוסך מהגיליון (למשל אם הנער מילא כרטיס בטלפון אחר) */
@@ -154,12 +168,12 @@ async function garageCode(create){
  if(!n)return gmsg(GMSG.name);if(!/^\d{4}$/.test(p))return gmsg(GMSG.pin);
  let code;try{code=await sha(n+"|"+p)}catch(e){return gmsg(GMSG.browser)}
  GF.busy=true;render();
- let r;try{r=await post(create?{action:"createGarage",code:code,name:n,parts:G.parts,best:G.best,cards:G.cards}:{action:"getGarage",code:code})}catch(e){r=null}
+ let r;try{r=await post(create?{action:"createGarage",code:code,name:n,parts:G.parts,best:G.best,cards:G.cards,turbo:G.turbo}:{action:"getGarage",code:code})}catch(e){r=null}
  GF.busy=false;
  if(!r||(!r.ok&&r.error==="server"))return gmsg(GMSG.net);
  if(create&&!r.ok)return gmsg(r.error==="taken"?GMSG.taken:GMSG.net);
  if(!create&&!r.found)return gmsg(GMSG.missing);
- CODE={code:code,name:n};saveCode();setG(r.garage);S.name=n;
+ CODE={code:code,name:n};saveCode();setG(r.garage,!create);S.name=n;
  FLASH=create?"המוסך נפתח! מעכשיו הוא שמור אצל המנחה.":"המוסך חזר!";
  GF={nick:"",pin:"",msg:"",busy:false};S.step=7;render();window.scrollTo(0,0)}
 function gmsg(t){GF.msg=t;GF.busy=false;render()}
@@ -173,7 +187,7 @@ function garage(){
  const n=G.parts.length;
  return `<div class="panel garage"><div class="ghead"><b>המוסך שלי</b><span>${n} מתוך 10 חלקים</span></div>${car()}
  ${n===10?`<p class="done">המכונית שלך מוכנה למרוץ!</p>`:""}
- <div class="parts">${PARTS.map((p,i)=>{const on=G.parts.includes(i);return `<div class="part ${on?"on":""}" style="${on?`border-color:${PCOL[i]}`:""}">${icon(i,on?PCOL[i]:"#ffffff55",26)}<span><b>${p[0]}</b><small>${F[i][0]}${G.best[i]!=null?` · שיא ${G.best[i]}/5`:""}</small></span></div>`}).join("")}</div></div>`}
+ <div class="parts">${PARTS.map((p,i)=>{const on=G.parts.includes(i);return `<div class="part ${on?"on":""}" style="${on?`border-color:${PCOL[i]}`:""}">${icon(i,on?PCOL[i]:"#ffffff55",26)}<span><b>${p[0]}</b><small>${i===TURBO_I?turboTimes(G.turbo):F[i][0]+(G.best[i]!=null?` · שיא ${G.best[i]}/5`:"")}</small></span></div>`}).join("")}</div></div>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app");
 const goalList=()=>S.fn==null?[]:S.goals.map(g=>g===-1?S.own.trim():F[S.fn][2][g]).filter(Boolean);
@@ -212,6 +226,7 @@ function waLink(helps){
   "תפקוד: "+fn[0]+" ("+fn[1]+")",
   (goalList().length>1?"מטרות: ":"מטרה: ")+goalList().join(" | "),
   "כמה הצלחתי: "+S.rate+"/5 ("+RATE[S.rate]+")",
+  "הפעלתי טורבו: "+(TURBO[S.turbo]||"—"),
   "מה עזר לי: "+helps,
   "איפה זה יעזור לי: "+S.where.map(i=>WHERE[i]).join(", ")+(S.whereTxt.trim()?" · "+S.whereTxt.trim():""),
   "המוסך שלי: "+G.parts.length+" מתוך 10 חלקים"+(S.result&&S.result.pb?" · שיא אישי חדש!":"")];
@@ -222,11 +237,11 @@ function render(){
  lane();const fn=S.fn!=null?F[S.fn]:null;let h="";
  if(S.step===0){
   h=`<p class="eyebrow">לפני המקצה · שלב 1</p><h1>על מה אני מתאמן היום?</h1><p class="sub">בוחרים תפקוד אחד. אחד, לא יותר.</p>
-  <div class="panel"><div class="grid">${F.map((f,i)=>`<button class="tile" data-fn="${i}" aria-pressed="${S.fn===i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
+  <div class="panel"><div class="grid">${F.slice(0,TURBO_I).map((f,i)=>`<button class="tile" data-fn="${i}" aria-pressed="${S.fn===i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
   <label for="nm">שם פרטי או כינוי</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="בלי שם משפחה" autocomplete="off"></div>
   ${nav(null,1,S.fn!=null)}<button class="linkbtn" data-go="7">המוסך שלי · ${G.parts.length} מתוך 10 חלקים</button>`}
  else if(S.step===7){
-  h=`<p class="eyebrow">המוסך</p><h1>המכונית שלי</h1>${FLASH?`<p class="done">${FLASH}</p>`:""}<p class="sub">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו.</p>
+  h=`<p class="eyebrow">המוסך</p><h1>המכונית שלי</h1>${FLASH?`<p class="done">${FLASH}</p>`:""}<p class="sub">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו. את מנוע הטורבו מקבלים כשמפעילים טורבו במקצה.</p>
   <p class="sub">${CODE?`המוסך של <b>${esc(CODE.name)}</b> שמור אצל המנחה.`:"המוסך שמור כרגע רק בטלפון הזה."}</p>
   ${garage()}${nav(null,0,true,"חזרה לכרטיס")}
   ${CODE?`<button class="linkbtn" id="gout">זה לא המוסך שלי</button>`:`<button class="linkbtn" data-go="8">לשמור את המוסך אצל המנחה</button>`}`;FLASH=""}
@@ -254,7 +269,10 @@ function render(){
   <p class="sub" style="margin-top:18px">אחרי המקצה חוזרים לכאן וממשיכים.</p></div>${nav(1,3,true,"סיימתי את המקצה")}`}
  else if(S.step===3){
   h=`<p class="eyebrow">אחרי המקצה · שלב 3</p><h1>כמה הצלחתי?</h1><p class="sub">${goalList().length>1?"המטרות היו":"המטרה הייתה"}: ${esc(goalText())}</p>
-  <div class="panel o">${gauge()}<p class="rate" style="color:${S.rate?RCOL[S.rate]:"var(--soft)"}">${S.rate?RATE[S.rate]:"לוחצים על המד"}</p></div>${nav(2,4,S.rate>0)}`}
+  <div class="panel o">${gauge()}<p class="rate" style="color:${S.rate?RCOL[S.rate]:"var(--soft)"}">${S.rate?RATE[S.rate]:"לוחצים על המד"}</p>
+  <div class="turbo"><p class="tq" id="tq">הפעלתי טורבו במקצה?</p><p class="th">טורבו: להמשיך להתאמץ גם כשקשה או משעמם.</p>
+  <div class="chips" role="group" aria-labelledby="tq">${TURBO.map((x,i)=>`<button class="chipb" data-turbo="${i}" aria-pressed="${S.turbo===i}">${x}</button>`).join("")}</div></div></div>
+  ${nav(2,4,S.rate>0&&S.turbo!=null)}`}
  else if(S.step===4){
   h=`<p class="eyebrow">אחרי המקצה · שלב 4</p><h1>מה עזר לי?</h1><p class="sub">אפשר לבחור כמה.</p>
   <div class="panel p"><div class="chips">${HELP.map((x,i)=>`<button class="chipb" data-help="${i}" aria-pressed="${S.help.includes(i)}">${x}</button>`).join("")}</div>
@@ -267,12 +285,14 @@ function render(){
   const helps=[...S.help.map(i=>HELP[i]),S.helpOwn.trim()].filter(Boolean).join(", ")||"—";
   const R2=S.result||{};const pi=S.fn;
   const rw=`<div class="panel reward" style="border-color:${PCOL[pi]}"><div class="big">${icon(pi,PCOL[pi],48)}</div>${R2.newPart?`<h2>קיבלת חלק חדש: ${PARTS[pi][0]}!</h2>`:`<h2>${PARTS[pi][0]} כבר במוסך שלך</h2><p>כדי להשיג חלק חדש, נסו בפעם הבאה להתאמן על תפקוד אחר.</p>`}
-  ${R2.first?`<p>פעם ראשונה ב${fn[0]}. מכאן מודדים שיפור.</p>`:R2.pb?`<p class="pb">שיא אישי חדש ב${fn[0]}! עלית מ־${R2.prev} ל־${S.rate}</p>`:S.rate===R2.prev?`<p>השתווית לשיא שלך ב${fn[0]}: ${R2.prev} מתוך 5</p>`:`<p>השיא שלך ב${fn[0]} הוא ${R2.prev} מתוך 5. בפעם הבאה אפשר לנסות לשבור אותו.</p>`}</div>`;
+  ${R2.first?`<p>פעם ראשונה ב${fn[0]}. מכאן מודדים שיפור.</p>`:R2.pb?`<p class="pb">שיא אישי חדש ב${fn[0]}! עלית מ־${R2.prev} ל־${S.rate}</p>`:S.rate===R2.prev?`<p>השתווית לשיא שלך ב${fn[0]}: ${R2.prev} מתוך 5</p>`:`<p>השיא שלך ב${fn[0]} הוא ${R2.prev} מתוך 5. בפעם הבאה אפשר לנסות לשבור אותו.</p>`}</div>`
+  +(R2.turbo?`<div class="panel reward" style="border-color:${PCOL[TURBO_I]};margin-top:14px">${R2.newTurbo?`<div class="big">${icon(TURBO_I,PCOL[TURBO_I],48)}</div><h2>וגם קיבלת את מנוע הטורבו!</h2><p>הפעלת טורבו במקצה.</p>`:`<h2>הפעלת טורבו!</h2>`}<p class="pb">${turboTimes(G.turbo)}</p></div>`:"");
   h=rw+`<p class="eyebrow" style="margin-top:18px">הכרטיס שלי</p><h1>סיכום המקצה${S.name?" של "+esc(S.name):""}</h1><p class="sub">${new Date().toLocaleDateString("he-IL")}</p>
   <div class="panel summary"><dl>
   <div><dt>התפקוד שהתאמנתי עליו</dt><dd>${fn[0]} · ${fn[1]}</dd></div>
   <div><dt>${goalList().length>1?"המטרות":"המטרה"}</dt><dd>${goalList().map(esc).join("<br>")}</dd></div>
   <div><dt>כמה הצלחתי</dt><dd>${S.rate} מתוך 5 · ${RATE[S.rate]}</dd></div>
+  <div><dt>הפעלתי טורבו</dt><dd>${TURBO[S.turbo]||"—"}</dd></div>
   <div><dt>מה עזר לי</dt><dd>${esc(helps)}</dd></div>
   <div><dt>איפה זה יעזור לי</dt><dd>${S.where.map(i=>WHERE[i]).join(", ")}${S.whereTxt.trim()?" · "+esc(S.whereTxt.trim()):""}</dd></div>
   </dl></div>
@@ -288,21 +308,24 @@ app.addEventListener("click",e=>{
  if(b.dataset.fn!=null){const i=+b.dataset.fn;if(S.fn!==i){S.fn=i;S.goals=[]}render();return}
  if(b.dataset.goal!=null){const g=+b.dataset.goal;if(S.goals.includes(g))S.goals=S.goals.filter(x=>x!==g);else if(S.goals.length<2)S.goals=[...S.goals,g];else{const c=app.querySelector(".count");if(c)c.textContent="אפשר לבחור עד 2. מורידים אחת כדי לבחור אחרת.";return}render();if(g===-1&&S.goals.includes(-1))document.getElementById("own").focus();return}
  if(b.dataset.r){S.rate=+b.dataset.r;render();return}
+ if(b.dataset.turbo!=null){S.turbo=+b.dataset.turbo;render();return}
  if(b.dataset.help!=null){const i=+b.dataset.help;S.help=S.help.includes(i)?S.help.filter(x=>x!==i):[...S.help,i];render();return}
  if(b.dataset.where!=null){const i=+b.dataset.where;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];render();return}
  if(b.dataset.go!=null){const to=+b.dataset.go;
-  if(to===6&&S.step===5&&!S.result){const i=S.fn,prev=G.best[i];S.result={newPart:!G.parts.includes(i),first:prev==null,prev:prev,pb:prev!=null&&S.rate>prev};
-   if(!G.parts.includes(i))G.parts=[...G.parts,i];if(prev==null||S.rate>prev)G.best={...G.best,[i]:S.rate};G.cards=(G.cards||0)+1;saveG();
+  if(to===6&&S.step===5&&!S.result){const i=S.fn,prev=G.best[i],tOn=turboOn(S.turbo);
+   S.result={newPart:!G.parts.includes(i),first:prev==null,prev:prev,pb:prev!=null&&S.rate>prev,turbo:tOn,newTurbo:tOn&&!G.parts.includes(TURBO_I)};
+   if(!G.parts.includes(i))G.parts=[...G.parts,i];if(prev==null||S.rate>prev)G.best={...G.best,[i]:S.rate};G.cards=(G.cards||0)+1;
+   if(tOn){if(!G.parts.includes(TURBO_I))G.parts=[...G.parts,TURBO_I];G.turbo=(+G.turbo||0)+1}saveG();
    const ts=Date.now();S.result.id=newId();S.result.sync="sending";
    saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
     help:[...S.help.map(k=>HELP[k]),S.helpOwn.trim()].filter(Boolean).join(", "),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
-    newPart:S.result.newPart,pb:S.result.pb}}]);
+    turbo:TURBO[S.turbo]||"",newPart:S.result.newPart,pb:S.result.pb,newTurbo:S.result.newTurbo}}]);
    S.step=to;render();window.scrollTo(0,0);flush();return}
   if(to===9||to===10){GF.msg="";if(!GF.nick)GF.nick=S.name}
   S.step=to;render();window.scrollTo(0,0);return}
  if(b.id==="gcreate"||b.id==="gfind"){if(!GF.busy)garageCode(b.id==="gcreate");return}
  if(b.id==="glater"){setLater();S.step=0;render();window.scrollTo(0,0);return}
- if(b.id==="gout"){CODE=null;saveCode();setG({});S.name="";S.step=8;render();window.scrollTo(0,0);return}
+ if(b.id==="gout"){CODE=null;saveCode();setG({},true);S.name="";S.step=8;render();window.scrollTo(0,0);return}
  if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
  if(b.id==="copy"){const t=app.querySelector(".summary").innerText;const msg=document.getElementById("toast");
   try{navigator.clipboard.writeText(t).then(()=>msg.textContent="הסיכום הועתק. אפשר להדביק ולשלוח.",()=>msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך.")}catch(err){msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך."}}
