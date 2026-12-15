@@ -55,11 +55,121 @@ input::placeholder{color:#cdb8e0aa}
 .tq{font-weight:800;font-size:20px;margin:0}.th{color:var(--soft);font-size:15px;margin:2px 0 12px}
 .turbo .chips{justify-content:center}.turbo .chipb{min-width:56px;text-align:center}
 .summary dl{margin:0;display:grid;gap:12px}.summary dt{color:var(--teal);font-weight:700;font-size:15px}.summary dd{margin:0;font-size:18px}
-.garage{margin-top:14px}.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.ghead b{font-size:20px}.ghead span{color:var(--gold);font-weight:700}
-.car{display:block;width:100%;max-width:520px;margin:4px auto 10px}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.part{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--chip);border:2px solid transparent;opacity:.55}
-.part.on{opacity:1}.part span{display:flex;flex-direction:column;line-height:1.25}.part small{color:var(--soft);font-size:13px}
+/* ---------- המוסך: אולם תצוגה, מכונית רנטגן, מד מוכנות, אריחי חלקים ---------- */
+.gcount{color:var(--gold);font-weight:800;margin:0}
+.gstage{position:relative;border-radius:20px;overflow:hidden;border:2px solid #FF2E8866;box-shadow:0 0 30px #FF2E8833;background:#0b031a;margin-top:14px}
+.gstage>svg{display:block;width:100%;height:auto}
+.gstatus{text-align:center;color:var(--soft);font-size:15px;min-height:24px;margin:8px 0 0}
+.gxray{display:block;margin:12px auto 0}
+.gmeter{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--teal);border-radius:18px;padding:12px 16px;margin-top:12px;box-shadow:0 0 24px #22E5D433}
+.gmeter svg{width:150px;flex:none}
+.gpct{font-weight:900;font-size:40px;line-height:1;color:var(--gold);transform:skew(-8deg);display:inline-block}
+.gmlabel{color:var(--teal);font-weight:700}.gmtxt{color:var(--soft);font-size:15px}
+.gsec{font-size:20px;margin:22px 0 8px}
+.gtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.gtiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gtile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--chip);border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent);min-height:56px}
+.gtile.miss{border:2px dashed #ffffff33;box-shadow:none;opacity:.7}
+.gtile b{display:block;font-size:15px;line-height:1.2}.gtile small{display:block;font-size:12.5px;color:var(--soft);line-height:1.25}
+.gtile .ti{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff0d}
+.gtile.on .ti{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.gtile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gbanner{position:absolute;left:50%;top:7%;transform:translateX(-50%) skew(-8deg) scale(.5);opacity:0;font-weight:900;font-size:clamp(19px,5vw,34px);text-shadow:3px 3px 0 var(--pink);white-space:nowrap;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;pointer-events:none}
+.gbanner.on{opacity:1;transform:translateX(-50%) skew(-8deg) scale(1)}
+.cf{position:absolute;top:0;width:7px;height:11px;border-radius:2px;pointer-events:none}
+/* svg: האולם */
+.ring{animation:ring 2.4s linear infinite}
+@keyframes ring{to{stroke-dashoffset:-18.1}}
+.cone{animation:lightson 1.6s steps(1,end) both}
+@keyframes lightson{0%{opacity:0}20%{opacity:.7}28%{opacity:0}40%{opacity:1}48%{opacity:.4}56%,100%{opacity:1}}
+.cone.hot{animation:none;opacity:1;filter:brightness(1.6);transition:filter .8s}
+/* svg: מכונית הרנטגן */
+.xw{fill:#22E5D4;fill-opacity:.06;stroke:#22E5D4;stroke-opacity:.7;stroke-width:1.2}
+.xl{fill:none;stroke:#22E5D4;stroke-opacity:.55;stroke-width:1.2;stroke-linejoin:round}
+.xs{stroke-opacity:.3}.xd{stroke-dasharray:3 3}
+.xt{fill:#22E5D4;fill-opacity:.05;stroke:#22E5D4;stroke-width:1.6}
+.xc{fill:none;stroke:#22E5D4;stroke-opacity:.3;stroke-dasharray:6 5}
+.xo{fill:none;stroke:#22E5D4;stroke-width:1.8;stroke-linejoin:round}
+.xnum{fill:none;stroke:#22E5D4;stroke-opacity:.8;stroke-width:1;stroke-dasharray:2.5 2}
+.swh{fill:none;stroke:#22E5D4;stroke-opacity:.6;stroke-width:2.4;stroke-linecap:round}
+.painted .swh{stroke:#0b0418;stroke-opacity:1}
+.rimg line{stroke:#22E5D4;stroke-opacity:.6;stroke-width:1.6}
+.painted .rimg line{stroke:#E9E3F2;stroke-opacity:1;stroke-width:2.6}
+.cap{fill:none;stroke:#22E5D4;stroke-opacity:.6}
+.painted .cap{fill:#FFC857;stroke:#fff}
+.hl,.tl{opacity:0;transition:opacity .5s}
+.lit .hl,.lit .tl{opacity:1}
+/* svg: החלקים. כל חלק בצבע משלו (--c) */
+.pt{transform-box:fill-box;transform-origin:center;cursor:pointer}
+.pt *{transition:fill .5s,stroke .5s;pointer-events:all}
+.pt.miss{animation:miss 2.6s ease-in-out infinite}
+@keyframes miss{50%{opacity:.35}}
+.pt.miss :is(.f,.f2,.m,.s,.cal,.t){fill:transparent;stroke:#FFF6E9;stroke-opacity:.6;stroke-width:1.3;stroke-dasharray:3 3}
+.pt.miss :is(.d,.d2,.dl,.dl2,.nd){display:none}
+.pt.on{filter:url(#glow)}
+.pt.on .f{fill:var(--c);stroke:#FFF6E9;stroke-opacity:.9;stroke-width:1}
+.pt.on .f2{fill:#170630;stroke:var(--c);stroke-width:3}
+.pt.on .m{fill:#d9d0e4;stroke:var(--c);stroke-width:1.5}
+.pt.on .s{fill:none;stroke:var(--c);stroke-width:3.5;stroke-linecap:round}
+.pt.on .cal{fill:none;stroke:var(--c);stroke-width:8;stroke-linecap:round}
+.pt.on .t{fill:none;stroke:var(--c);stroke-width:4.5;stroke-dasharray:2.8 3.8}
+.pt.on .d{fill:#1B0A33}.pt.on .d2{fill:var(--c)}
+.pt.on .dl{fill:none;stroke:#1B0A33;stroke-width:1.5}
+.pt.on .dl2{fill:none;stroke:#FFF6E9;stroke-opacity:.6;stroke-width:2;stroke-linecap:round}
+.pt.on .nd{fill:none;stroke:#FF2E88;stroke-width:1.5;stroke-linecap:round}
+.pt[data-k="7"],.pt[data-k="8"]{transition:opacity .4s}
+.painted .pt[data-k="7"],.painted .pt[data-k="8"]{opacity:0;animation:none}
+.painted .pt[data-k="7"] *,.painted .pt[data-k="8"] *{pointer-events:none}
+.pt.sel{animation:sel .4s ease-in-out 4 alternate}
+@keyframes sel{to{opacity:.2}}
+/* svg: תוויות עגולות ליד כל חלק מותקן */
+.ptag{opacity:0;transition:opacity .4s;pointer-events:none}
+.ptag.on{opacity:1}
+.painted .ptag{opacity:0!important}
+.ptag .tb{fill:#170630;stroke:var(--c);stroke-width:2.2}
+.ptag .ld{stroke:var(--c);stroke-opacity:.8;stroke-width:1.3;stroke-dasharray:2.5 2}
+.ptag path.ic{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pt.pop{animation:pop .85s cubic-bezier(.2,1.6,.35,1) both}
+@keyframes pop{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.ptag.pop .tg{transform-box:fill-box;transform-origin:center;animation:pop .7s .25s cubic-bezier(.2,1.6,.35,1) both}
+.gtile.new{animation:tnew 1.1s ease-out}
+@keyframes tnew{0%{transform:scale(1.12);box-shadow:0 0 34px var(--c)}}
+/* ---------- קופסת החלקים (מסך מעל הכל) ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 42%,#3A1366f4,#0b0318f8);display:grid;place-items:center;padding:20px;text-align:center;overflow:auto}
+.ovin{position:relative;max-width:420px;width:100%}
+.ovbig{font-weight:900;font-size:clamp(28px,8vw,42px);line-height:1.1;margin:4px 0 6px;transform:skew(-8deg);text-shadow:3px 3px 0 var(--pink)}
+.hint{color:var(--soft);margin:6px 0 0}
+.crate{all:unset;cursor:pointer;display:block;width:min(240px,62vw);margin:14px auto 0}
+.crate svg{display:block;width:100%;overflow:visible}
+.crate:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.crate.idle svg{animation:shake 2.2s ease-in-out infinite}
+@keyframes shake{0%,66%,100%{transform:rotate(0)}70%{transform:rotate(-4deg)}74%{transform:rotate(4deg)}78%{transform:rotate(-3deg)}82%{transform:rotate(3deg)}86%{transform:rotate(0)}}
+.leak{animation:leak 1s ease-in-out infinite alternate;filter:blur(2px)}
+@keyframes leak{from{opacity:.35}to{opacity:1}}
+.lid{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.3,-.4,.6,1),opacity .4s .15s}
+.crate.open .lid{transform:translate(50px,-170px) rotate(38deg);opacity:0}
+.rays{position:fixed;left:50%;top:40%;width:150vmax;height:150vmax;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,#FFC85733 0deg 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);opacity:0;transition:opacity .6s;animation:rot 16s linear infinite;pointer-events:none}
+.rays.on{opacity:1}
+@keyframes rot{to{rotate:360deg}}
+.flash{position:fixed;inset:0;background:#FFF6E9;opacity:0;pointer-events:none}
+.disc{width:150px;height:150px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffffcc 0,var(--c) 40%,#1B0A33 100%);box-shadow:0 0 50px var(--c),0 0 0 4px #FFF6E9}
+.disc svg{width:78px;height:78px}
+.disc.go{animation:dspin 1.3s cubic-bezier(.15,.7,.25,1) both}
+@keyframes dspin{0%{transform:perspective(600px) rotateY(0) scale(.2);opacity:0}30%{opacity:1}100%{transform:perspective(600px) rotateY(1080deg) scale(1)}}
+#rstage>:not(.disc){animation:up .5s both}
+#rstage>:nth-child(2){animation-delay:.9s}#rstage>:nth-child(3){animation-delay:1.05s}#rstage>:nth-child(4){animation-delay:1.2s}#rstage>:nth-child(5){animation-delay:1.35s}#rstage>:nth-child(6){animation-delay:1.6s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.rsub{color:var(--soft);margin:0}.rup{color:var(--gold);font-weight:800;margin:8px 0 18px}
+.flyer{position:fixed;left:0;top:0;width:110px;height:110px;border-radius:50%;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffffcc 0,var(--c) 40%,#1B0A33 100%);box-shadow:0 0 40px var(--c);pointer-events:none}
+.gdot{position:absolute;top:7px;left:50%;margin-left:8px;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);border:2px solid #170630}
+.btn.wide{display:block;width:100%;margin-top:16px}
+/* מספר מירוץ */
+.numrow{display:flex;gap:10px;align-items:center}
+.numrow input[type=text]{flex:1;width:auto;text-align:center;font-weight:900;font-size:26px}
+.nb{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #ffffff44;background:var(--chip);color:var(--ink);font:inherit;font-size:26px;font-weight:800;cursor:pointer}
+.roundel{flex:none;width:64px;filter:drop-shadow(0 0 12px #FF2E8899)}
+.note{color:var(--soft);font-size:14px;margin:8px 0 0}
+.rn{display:inline-block;margin-inline-start:8px;color:var(--bg);background:var(--ink);border-radius:999px;padding:0 10px;font-weight:900;font-style:italic}
 .reward{text-align:center;padding:18px}.reward .big{display:inline-flex;width:84px;height:84px;border-radius:42px;align-items:center;justify-content:center;background:#ffffff10;margin-bottom:8px}
 .reward h2{margin:4px 0;font-size:24px}.reward p{margin:4px 0;color:var(--soft)}.pb{color:var(--gold);font-weight:800}.done{text-align:center;font-weight:900;color:var(--gold);font-size:20px;margin:4px 0 12px}
 .linkbtn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:16px;color:var(--teal);font-weight:700;text-decoration:underline;min-height:44px;line-height:44px}
@@ -67,12 +177,12 @@ input::placeholder{color:#cdb8e0aa}
 .nav.one{justify-content:center}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:#170630f0;border-top:2px solid #ffffff22;padding:6px max(4vw,12px) calc(6px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tabs .in{display:flex;gap:8px;width:100%;max-width:760px}
-.tab{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:14px;color:var(--soft);font-weight:700;font-size:15px}
+.tab{all:unset;position:relative;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:14px;color:var(--soft);font-weight:700;font-size:15px}
 .tab svg{width:26px;height:26px}
 .tab[aria-current=page]{color:var(--gold);background:#ffffff12;box-shadow:inset 0 -3px 0 var(--gold)}
 .tab:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .hidden{display:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -88,8 +198,44 @@ input::placeholder{color:#cdb8e0aa}
 </div>
 <nav class="tabs" id="tabs" aria-label="לשוניות"><div class="in">
   <button class="tab" data-tab="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>כרטיס</span></button>
-  <button class="tab" data-tab="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-4l2.5-5h13l2.5 5v4zM3 13h18M6.5 17v2.5M17.5 17v2.5M7 15h.01M17 15h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מוסך</span></button>
+  <button class="tab" data-tab="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-4l2.5-5h13l2.5 5v4zM3 13h18M6.5 17v2.5M17.5 17v2.5M7 15h.01M17 15h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מוסך</span><span class="gdot hidden" id="gdot" aria-label="חלק חדש מחכה"></span></button>
 </div></nav>
+
+<!-- קופסת החלקים -->
+<div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="rays" id="rays"></div>
+  <div class="flash" id="flash"></div>
+  <div class="ovin">
+    <div id="cstage">
+      <p class="eyebrow">משלוח למוסך</p>
+      <h2 class="ovbig" id="ovT">חלק חדש הגיע!</h2>
+      <button class="crate idle" id="crate" aria-label="פתיחת הקופסה">
+        <svg viewBox="0 0 200 180" aria-hidden="true">
+          <defs><linearGradient id="crG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1a80"/><stop offset="1" stop-color="#22093f"/></linearGradient></defs>
+          <rect x="24" y="74" width="152" height="96" rx="8" fill="url(#crG)" stroke="#FFC857" stroke-width="3"/>
+          <path d="M24 106 H176 M24 138 H176" stroke="#FFC857" stroke-opacity=".3" stroke-width="2"/>
+          <path d="M34 82 H58 L34 106 Z M166 162 H142 L166 138 Z" fill="#FFC857" fill-opacity=".55"/>
+          <text x="100" y="131" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-size="28" fill="#FFF6E9">חלקים</text>
+          <rect class="leak" x="30" y="69" width="140" height="7" rx="3" fill="#FFC857"/>
+          <g class="lid">
+            <rect x="16" y="50" width="168" height="26" rx="6" fill="#5a2096" stroke="#FFC857" stroke-width="3"/>
+            <rect x="90" y="50" width="20" height="26" fill="#FF2E88"/>
+            <path d="M100 50 C80 24 62 40 80 50 Z M100 50 C120 24 138 40 120 50 Z" fill="#FF2E88" stroke="#FFF6E9" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </button>
+      <p class="hint">נוגעים בקופסה כדי לפתוח</p>
+    </div>
+    <div id="rstage" class="hidden">
+      <div class="disc" id="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="discIcon" fill="none" stroke="#1B0A33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p class="eyebrow">קיבלת חלק חדש!</p>
+      <h2 class="ovbig" id="rName"></h2>
+      <p class="rsub" id="rSub"></p>
+      <p class="rup" id="rUp"></p>
+      <button class="btn" id="install">להרכיב על המכונית</button>
+    </div>
+  </div>
+</div>
 
 <script>
 {
@@ -107,7 +253,8 @@ const F=[
  ["גיוס מאמץ","הטורבו",["מסיים את כל המקצה, גם כשהוא לא הולך טוב","ממשיך לתת את המקסימום גם במיקום נמוך","אחרי תאונה, חוזר ומנסה לשפר את ההקפה","נשאר עם אותה מטרה עד סוף המקצה","מנסה שוב פנייה שלא הצליחה לי"]]
 ];
 const PARTS=[["תיבת הילוכים","M6 4v16M12 4v16M18 4v8M6 12h12"],["בלמים","M12 3a9 9 0 1 0 0.01 0M12 9a3 3 0 1 0 0.01 0"],["מתנע","M12 3v8M7 6a8 8 0 1 0 10 0"],["מערכת קירור","M12 2v20M2 12h20M5 5l14 14M19 5L5 19"],["מפת מסלול","M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"],["מיכל דלק","M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],["ארגז כלים","M3 9h18v11H3zM8 9V5h8v4M3 14h18"],["GPS","M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0.01 0"],["לוח מחוונים","M4 16a8 8 0 0 1 16 0M12 16l4-5"],["מנוע טורבו","M13 2L4 14h7l-1 8 9-12h-7z"]];
-const PCOL=["#22E5D4","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88"];
+/* צבע לכל חלק: טורקיז, אדום, צהוב, תכלת, כתום, ירוק, ליים, סגול, לבן, ורוד */
+const COL=["#22E5D4","#FF3B3B","#FFE600","#4DA8FF","#FF6A13","#3DDC84","#A3E635","#A66BFF","#F4F0FF","#FF2E88"];
 const HELP=["נשימה","עצירה של שנייה לפני תגובה","תכנון מראש","דיבור עם עצמי","טיפ מהמדריך","הפסקה קצרה","להתמקד במטרה שבחרתי"];
 const WHERE=["בכיתה","בבית","עם חברים"];
 const RATE=["","עוד לא","קצת","חצי־חצי","די טוב","בול!"];
@@ -123,7 +270,7 @@ let S=fresh();
 try{const d=JSON.parse(localStorage.getItem("enu-card")||"null");if(d&&typeof d==="object"&&Array.isArray(d.goals))S=Object.assign(fresh(),d)}catch(e){}
 if(S.fn===TURBO_I&&S.step<=5){S.fn=null;S.goals=[];S.step=0}   /* כרטיס ישן באמצע על "גיוס מאמץ": חוזרים לבחירת תפקוד */
 const save=()=>{try{localStorage.setItem("enu-card",JSON.stringify(S))}catch(e){}};
-let G={parts:[],best:{},cards:0,turbo:0};
+let G={parts:[],best:{},cards:0,turbo:0,num:null};
 try{const g=JSON.parse(localStorage.getItem("enu-garage")||"null");if(g&&Array.isArray(g.parts))G=Object.assign(G,g)}catch(e){}
 const saveG=()=>{try{localStorage.setItem("enu-garage",JSON.stringify(G))}catch(e){}};
 
@@ -160,57 +307,356 @@ let LATER=false;try{LATER=localStorage.getItem("enu-later")==="1"}catch(e){}
 const setLater=()=>{LATER=true;try{localStorage.setItem("enu-later","1")}catch(e){}};
 /* setG(מוסך מהגיליון, מוסך אחר?) — reset=true כשמחליפים מוסך, כדי שלא יישאר מידע מהמוסך הקודם */
 const setG=(g,reset)=>{
- const old=reset?{parts:[],turbo:0}:G,parts=Array.isArray(g.parts)?g.parts.map(Number):[];
+ const old=reset?{parts:[],turbo:0,num:null}:G,parts=Array.isArray(g.parts)?g.parts.map(Number):[];
  const legacy=g.turbo==null;                 /* גיליון שעוד לא מכיר טורבו: שומרים את הטורבו שבטלפון */
  if(legacy&&old.parts.includes(TURBO_I)&&!parts.includes(TURBO_I))parts.push(TURBO_I);
- G={parts:parts,best:g.best||{},cards:+g.cards||0,turbo:legacy?(+old.turbo||0):(+g.turbo||0)};saveG()};
+ const num="num" in g?raceNum(g.num):raceNum(old.num);   /* גיליון שעוד לא מכיר מספר מירוץ: שומרים את המספר שבטלפון */
+ G={parts:parts,best:g.best||{},cards:+g.cards||0,turbo:legacy?(+old.turbo||0):(+g.turbo||0),num:num};saveG()};
+const raceNum=x=>{const n=parseInt(x,10);return n>=1&&n<=99?n:null};
 const nick=s=>String(s||"").trim().replace(/\s+/g," ");
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
 /* בפתיחה: מושכים את המוסך מהגיליון (למשל אם הנער מילא כרטיס בטלפון אחר) */
 async function pull(){
  if(!CODE||loadQ().length)return;
- try{const r=await post({action:"getGarage",code:CODE.code});if(r&&r.ok&&r.found){setG(r.garage);if(S.step===7)render()}}catch(e){}}
-let GF={nick:"",pin:"",msg:"",busy:false},FLASH="";
-const GMSG={name:"כותבים שם פרטי או כינוי.",pin:"המספר הסודי צריך להיות בדיוק 4 ספרות.",taken:"המספר הזה תפוס. בחרו מספר אחר.",
+ try{const r=await post({action:"getGarage",code:CODE.code});if(r&&r.ok&&r.found){setG(r.garage);if(S.step===7&&!GBUSY)render()}}catch(e){}}
+let GF={nick:"",pin:"",num:"",msg:"",busy:false},FLASH="";
+const GMSG={name:"כותבים שם פרטי או כינוי.",pin:"המספר הסודי צריך להיות בדיוק 4 ספרות.",num:"בוחרים מספר מירוץ מ־1 עד 99.",taken:"המספר הסודי הזה תפוס. בחרו מספר סודי אחר.",
  missing:"לא מצאנו מוסך כזה. בדקו את הכינוי והמספר.",net:"צריך אינטרנט בשביל זה. אפשר להמשיך בלי, ולנסות שוב אחר כך.",browser:"הדפדפן הזה לא תומך בקוד מוסך. נסו לפתוח את הכרטיס בכרום או בספארי."};
 async function garageCode(create){
  const n=nick(GF.nick),p=GF.pin;
  if(!n)return gmsg(GMSG.name);if(!/^\d{4}$/.test(p))return gmsg(GMSG.pin);
+ const num=raceNum(GF.num);if(create&&!num)return gmsg(GMSG.num);
  let code;try{code=await sha(n+"|"+p)}catch(e){return gmsg(GMSG.browser)}
  GF.busy=true;render();
- let r;try{r=await post(create?{action:"createGarage",code:code,name:n,parts:G.parts,best:G.best,cards:G.cards,turbo:G.turbo}:{action:"getGarage",code:code})}catch(e){r=null}
+ let r;try{r=await post(create?{action:"createGarage",code:code,name:n,num:num,parts:G.parts,best:G.best,cards:G.cards,turbo:G.turbo}:{action:"getGarage",code:code})}catch(e){r=null}
  GF.busy=false;
  if(!r||(!r.ok&&r.error==="server"))return gmsg(GMSG.net);
  if(create&&!r.ok)return gmsg(r.error==="taken"?GMSG.taken:GMSG.net);
  if(!create&&!r.found)return gmsg(GMSG.missing);
- CODE={code:code,name:n};saveCode();setG(r.garage,!create);S.name=n;
- FLASH=create?"המוסך נפתח! מעכשיו הוא שמור אצל המנחה.":"המוסך חזר!";
- GF={nick:"",pin:"",msg:"",busy:false};S.step=7;render();window.scrollTo(0,0)}
+ CODE={code:code,name:n};saveCode();
+ if(create){setG(r.garage);if(G.num==null){G.num=num;saveG()}}else{setG(r.garage,true);gReset()}
+ S.name=n;
+ FLASH=create?`המוסך נפתח! מספר ${num} כבר מסומן על הדלת ומחכה לצבע.`:"המוסך חזר!";
+ GF={nick:"",pin:"",num:"",msg:"",busy:false};S.step=7;render();window.scrollTo(0,0)}
 function gmsg(t){GF.msg=t;GF.busy=false;render()}
 const icon=(i,c,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="${PARTS[i][1]}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-function car(){
- const seg=['<circle cx="96" cy="118" r="24"/>','<circle cx="300" cy="118" r="22"/>','<path d="M176 80 Q203 56 232 80 L226 82 Q203 64 182 82 Z"/>','<path d="M150 88 L252 88 L264 108 L140 108 Z"/>','<path d="M264 92 L362 99 L362 108 L264 108 Z"/>','<path d="M116 84 L150 86 L140 108 L104 108 Z"/>','<path d="M346 110 L388 110 L388 120 L340 120 Z"/>','<circle cx="205" cy="80" r="9"/>','<path d="M148 70 L176 62 L180 82 L150 86 Z"/>','<path d="M30 56 L84 56 L84 64 L38 64 Z M58 64 L64 64 L70 100 L62 100 Z"/>'];
- const base='<path d="M38 64 L84 64 L104 84 L176 80 Q203 56 232 80 L264 92 L362 99 L388 110 L388 120 L330 122 Q300 92 272 122 L124 122 Q96 92 70 122 L44 122 L44 100 L62 100 Z" fill="#ffffff0d" stroke="#ffffff33" stroke-width="2"/>';
- const lit=seg.map((p,i)=>G.parts.includes(i)?p.replace(/\/>$/,` fill="${PCOL[i]}" style="filter:drop-shadow(0 0 6px ${PCOL[i]})"/>`):p.replace(/\/>$/,` fill="#ffffff14" stroke="#ffffff30" stroke-width="1.5"/>`)).join("");
- return `<svg class="car" viewBox="20 40 380 110" role="img" aria-label="המכונית שלי: ${G.parts.length} חלקים מתוך 10">${base}${lit}</svg>`}
-function garage(){
- const n=G.parts.length;
- return `<div class="panel garage"><div class="ghead"><b>המוסך שלי</b><span>${n} מתוך 10 חלקים</span></div>${car()}
- ${n===10?`<p class="done">המכונית שלך מוכנה למרוץ!</p>`:""}
- <div class="parts">${PARTS.map((p,i)=>{const on=G.parts.includes(i);return `<div class="part ${on?"on":""}" style="${on?`border-color:${PCOL[i]}`:""}">${icon(i,on?PCOL[i]:"#ffffff55",26)}<span><b>${p[0]}</b><small>${i===TURBO_I?turboTimes(G.turbo):F[i][0]+(G.best[i]!=null?` · שיא ${G.best[i]}/5`:"")}</small></span></div>`}).join("")}</div></div>`}
+
+/* =================== המוסך: אולם תצוגה ומכונית רנטגן (מהסקיצה sketch-garage.html) =================== */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,120):ms));
+const NS="http://www.w3.org/2000/svg";
+const mkEl=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const $=id=>document.getElementById(id);
+let FIN=false;try{FIN=localStorage.getItem("enu-fin")==="1"}catch(e){}       /* הסיום (10 חלקים) כבר הוצג בטלפון הזה */
+const setFin=()=>{FIN=true;try{localStorage.setItem("enu-fin","1")}catch(e){}};
+let GBUSY=false;                                                             /* אנימציה רצה: לא מציירים את המסך מחדש */
+/* איפה כל חלק יושב, ואיפה התווית שלו [x, y, קו אל x, קו אל y] */
+const ANCH=[[280,202],[160,211],[225,204],[88,207],[96,55],[416,186],[654,228],[324,139],[292,143],[220,178]];
+const TAG=[[300,280,286,212],[160,281,160,249],[232,280,226,210],[34,162,72,202],[196,40,174,50],[420,280,416,201],[654,186,654,209],[350,76,325,129],[268,80,291,135],[184,114,212,168]];
+
+/* צורת המכונית: מכונית ספורט מקורית, החזית משמאל, המנוע מקדימה */
+const BODY="M60 218 L56 206 L66 196 Q110 170 180 162 Q214 156 232 153 Q272 122 330 110 Q370 104 404 112 Q470 124 540 138 L604 142 L606 152 L604 190 L598 214 L590 222 L532 222 A50 50 0 0 0 432 222 L210 222 A50 50 0 0 0 110 222 L68 222 Q60 222 60 218 Z";
+const W1="M248 152 Q284 126 330 116 Q366 112 392 116 L404 150 Z";
+const W2="M412 118 Q450 124 500 134 L420 146 Z";
+const GLOSS="M68 195 Q110 172 180 164 Q214 158 232 155 Q272 124 330 112 Q370 106 404 114 Q470 126 540 140 L604 144 L602 148 L540 145 Q470 131 404 120 Q370 113 332 119 Q280 130 240 160 Q200 166 182 168 Q120 176 72 199 Z";
+const HL="M70 194 L112 178 L118 180 L76 198 Z";
+const TL="M582 144 L605 145 L605 152 L586 151 Z";
+const MIR="M246 150 L262 146 Q266 146 266 150 L264 155 L250 155 Z";
+const WING="M526 118 L608 111 L610 121 L528 127 Z";
+const STALK="M552 126 L550 139 M590 122 L590 143";
+const DOOR="M246 156 Q250 190 252 214 M402 152 Q404 180 400 214";
+const INTAKE="M406 160 L446 154 L438 192 L414 196 Z";
+const VENT="M212 186 l18 -3 M213 194 l17 -3 M214 202 l16 -3";
+const WX=[160,482],WY=211;
+const PART=[
+ /* 0 gearbox + driveshaft */ ()=>`<rect class="f" x="240" y="192" width="38" height="20" rx="4"/><circle class="t" cx="290" cy="202" r="14"/><circle class="f" cx="290" cy="202" r="10.5"/><circle class="d" cx="290" cy="202" r="3.5"/><path class="s" d="M304 204 L462 209"/>`,
+ /* 1 brakes (both wheels) */ ()=>WX.map(x=>`<circle class="m" cx="${x}" cy="${WY}" r="20"/><circle class="dl" cx="${x}" cy="${WY}" r="13"/><path class="cal" d="M${x-17.3} 201 A20 20 0 0 1 ${x-5} 191.6"/>`).join(""),
+ /* 2 starter */ ()=>`<rect class="f" x="212" y="198" width="28" height="12" rx="6"/><rect class="f" x="205" y="200" width="9" height="8" rx="2"/><path class="d" d="M228 199 l-5 5 h4 l-3 5 7 -6 h-4 l3 -4 z"/>`,
+ /* 3 cooling */ ()=>`<rect class="f" x="72" y="198" width="32" height="18" rx="3"/><path class="dl" d="M79 200 V214 M85 200 V214 M91 200 V214 M97 200 V214"/><path class="s" d="M104 201 Q140 158 186 176"/><path class="s" d="M104 212 Q107 213 109 210"/>`,
+ /* 4 route map on the wall */ ()=>`<rect class="f2" x="18" y="12" width="156" height="86" rx="7"/><path class="s" d="M42 80 C36 46 68 30 100 38 S160 28 160 56 S128 68 130 84 S82 96 42 80 Z"/><circle class="d2" cx="42" cy="80" r="5"/><path class="dl2" d="M124 24 H160 M136 33 H160"/><circle class="d2" cx="96" cy="12" r="3.5"/>`,
+ /* 5 fuel tank */ ()=>`<path class="f" d="M402 172 L430 172 Q436 172 436 178 L436 194 Q436 200 430 200 L402 200 Q396 200 396 194 L396 178 Q396 172 402 172 Z"/><path class="dl" d="M403 181 H429 M403 190 H429"/><path class="s" d="M436 180 Q456 172 462 162"/><circle class="f" cx="466" cy="157" r="6"/>`,
+ /* 6 toolbox on the floor */ ()=>`<rect class="f" x="618" y="222" width="72" height="26" rx="3"/><rect class="f" x="616" y="210" width="76" height="13" rx="3"/><path class="s" d="M640 210 V202 H668 V210"/><rect class="d" x="648" y="215" width="12" height="6" rx="1"/><path class="dl" d="M622 236 H686"/>`,
+ /* 7 GPS screen */ ()=>`<rect class="f" x="312" y="130" width="24" height="17" rx="3"/><path class="d" d="M324 133 a4.6 4.6 0 0 1 4.6 4.6 c0 3.2 -4.6 6.4 -4.6 6.4 s-4.6 -3.2 -4.6 -6.4 a4.6 4.6 0 0 1 4.6 -4.6 z"/><path class="s" d="M324 147 V153"/>`,
+ /* 8 instrument cluster */ ()=>`<rect class="f" x="276" y="136" width="32" height="14" rx="5"/><circle class="d" cx="286" cy="143" r="4.6"/><circle class="d" cx="298.5" cy="143" r="4.6"/><path class="nd" d="M286 143 l2.8 -2.8 M298.5 143 l-3 -2.2"/>`,
+ /* 9 turbo */ ()=>`<circle class="f" cx="220" cy="178" r="12"/><path class="dl" d="M220 178 m-5.5 0 a5.5 5.5 0 1 1 5.5 5.5 a2.75 2.75 0 1 1 -2.75 -2.75"/><path class="s" d="M208 174 Q198 166 190 166"/><path class="s" d="M232 182 H246"/>`
+];
+const part=(k,main)=>`<g class="pt" data-k="${k}" style="--c:${COL[k]}"${main?` id="gp${k}"`:""}>${PART[k]()}</g>`;
+const tags=()=>TAG.map(([x,y,lx,ly],k)=>`<g class="ptag" data-k="${k}" style="--c:${COL[k]}"><line class="ld" x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><g class="tg"><circle class="tb" cx="${x}" cy="${y}" r="13"/><g transform="translate(${x-8} ${y-8}) scale(.667)"><path class="ic" d="${PARTS[k][1]}"/></g></g></g>`).join("");
+function car(main){
+ const xr=`<g>
+  <path d="${BODY}" fill="#22E5D4" fill-opacity=".07"/><path d="${BODY}" fill="url(#grid)"/>
+  <path d="${W1}" class="xw"/><path d="${W2}" class="xw"/>
+  <path class="xl" d="${DOOR} M112 190 L210 180 Q300 172 404 160 L540 150 L604 150 ${VENT} M210 214 H432"/>
+  <path class="xl" d="${HL}"/><path class="xl" d="${TL}"/><path class="xl" d="${MIR}"/><path class="xl" d="${WING}"/><path class="xl" d="${STALK}"/><path class="xl" d="${INTAKE}"/>
+  <path class="xl" d="M186 170 H232 V196 H186 Z M190 170 V166 H228 V170 M190 178 H228 M190 186 H228"/>
+  <path class="xl xs" d="M362 202 L356 138 Q356 128 366 128 L372 130 L384 202 Z M344 202 H388 V210 H344 Z"/>
+  <circle cx="331" cy="176" r="20" class="xl xd"/><text class="rnum xnum" x="331" y="185" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-style="italic" font-size="24">?</text>
+  ${WX.map(x=>`<circle cx="${x}" cy="${WY}" r="37" class="xt"/><circle cx="${x}" cy="${WY}" r="27" class="xl xs"/>`).join("")}
+  <path class="xc" d="M160 211 H482"/>
+  <path d="${BODY}" class="xo"/>
+ </g>`;
+ const paint=`<g clip-path="url(#paintClip)">
+  <path d="${STALK}" stroke="#5b4a7a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="${BODY}" fill="url(#paint)" stroke="#3d0620" stroke-width="1.2"/>
+  <path d="M58 208 Q330 194 606 186 L606 191 Q330 199 58 213 Z" fill="#22E5D4" clip-path="url(#bodyClip)"/>
+  <path d="${GLOSS}" fill="#fff" fill-opacity=".26"/>
+  <path d="M112 190 L210 180 Q300 172 404 160 L540 150 L604 150" stroke="#FF8AC0" stroke-width="1.4" fill="none"/>
+  <path d="${INTAKE}" fill="#22051a" stroke="#7a0c40" stroke-width="1.2"/><path d="M410 168 L442 163 M412 176 L440 171 M413 184 L438 179" stroke="#5a1030" stroke-width="2"/>
+  <path d="M210 214 H432 V222 H210 Z" fill="#3a0622"/><path d="M58 216 H110 V222 H66 Q58 222 58 216 Z" fill="#22051a"/><path d="M548 214 H600 L596 222 H548 Z" fill="#22051a"/>
+  <path d="${DOOR}" stroke="#7a0c40" stroke-width="1.4" fill="none"/>
+  <path d="${VENT}" stroke="#3d0620" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(494 150) scale(.045)" stroke="#FFF6E9" stroke-width="30" stroke-linecap="round" fill="none">${MARK}</g>
+  <circle cx="331" cy="176" r="20" fill="#FFF6E9" stroke="#1B0A33" stroke-width="2"/><text class="rnum" x="331" y="185" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-style="italic" font-size="24" fill="#1B0A33">?</text>
+  <path d="${W1}" fill="url(#glass)"/><path d="${W2}" fill="url(#glass)"/>
+  <path d="${MIR}" fill="#B3175F" stroke="#3d0620"/>
+  <path d="${HL}" fill="#FFF6E9"/><path d="${TL}" fill="#ff3b5c"/>
+  <path d="${WING}" fill="#1a0d2a" stroke="#22E5D4" stroke-width="1.2"/>
+  ${WX.map(x=>`<circle cx="${x}" cy="${WY}" r="37" fill="#120a1c" stroke="#05020a" stroke-width="1.5"/><circle cx="${x}" cy="${WY}" r="33.5" fill="none" stroke="#2b2238" stroke-width="1.5"/><circle cx="${x}" cy="${WY}" r="27" fill="#2b2238"/>`).join("")}
+ </g>`;
+ const rims=WX.map(x=>`<g class="rimg">${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,c=Math.cos(a),s=Math.sin(a);return `<line x1="${(x+8*c).toFixed(1)}" y1="${(WY+8*s).toFixed(1)}" x2="${(x+26*c).toFixed(1)}" y2="${(WY+26*s).toFixed(1)}"/>`}).join("")}<circle cx="${x}" cy="${WY}" r="5" class="cap"/></g>`).join("");
+ const fx=`<circle class="hl" cx="92" cy="188" r="24" fill="url(#bloom)"/><ellipse class="hl" cx="30" cy="246" rx="70" ry="7" fill="#FFF6E9" fill-opacity=".22"/><circle class="tl" cx="596" cy="148" r="16" fill="url(#tailG)"/>`;
+ return `<g>${xr}${[0,2,3,5,9].map(k=>part(k,main)).join("")}${paint}<path class="swh" d="M348 130 Q343 142 348 154"/>${part(8,main)}${part(7,main)}${part(1,main)}${rims}${fx}</g>`;
+}
+/* האולם כולו. נבנה פעם אחת; מה שמשתנה (אילו חלקים דולקים) מוחל אחר כך ב־gApply */
+let STAGE_SVG="";
+function stageSvg(){
+ if(STAGE_SVG)return STAGE_SVG;
+ return STAGE_SVG=`<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0322"/><stop offset="1" stop-color="#26094d"/></linearGradient>
+ <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E9" stop-opacity=".26"/><stop offset="1" stop-color="#FFF6E9" stop-opacity=".03"/></linearGradient>
+ <radialGradient id="floorG"><stop offset="0" stop-color="#FF2E88" stop-opacity=".35"/><stop offset="1" stop-color="#FF2E88" stop-opacity="0"/></radialGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8AC0"/><stop offset=".3" stop-color="#FF2E88"/><stop offset=".72" stop-color="#B0145A"/><stop offset="1" stop-color="#4f0830"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2366" stop-opacity=".95"/><stop offset=".55" stop-color="#140829" stop-opacity=".9"/><stop offset="1" stop-color="#22E5D4" stop-opacity=".35"/></linearGradient>
+ <radialGradient id="bloom"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#FFF6E9" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6E9" stop-opacity="0"/></radialGradient>
+ <radialGradient id="tailG"><stop offset="0" stop-color="#ff3b5c" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#22E5D4" stroke-opacity=".22" stroke-width=".7"/></pattern>
+ <clipPath id="bodyClip"><path d="${BODY}"/></clipPath>
+ <clipPath id="paintClip"><rect id="gpaint" x="0" y="0" width="0" height="300"/></clipPath>
+ <linearGradient id="refG" gradientUnits="userSpaceOnUse" x1="0" y1="248" x2="0" y2="296"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="refMask" maskUnits="userSpaceOnUse" x="-1000" y="0" width="2700" height="300"><rect x="-1000" y="248" width="2700" height="52" fill="url(#refG)"/></mask>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<rect width="700" height="300" fill="url(#wall)"/>
+<g stroke="#fff" stroke-opacity=".05">${[100,200,300,400,500,600].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="248"/>`).join("")}</g>
+<rect y="116" width="700" height="2" fill="#FF2E88" fill-opacity=".5"/><rect y="112" width="700" height="10" fill="#FF2E88" fill-opacity=".08"/>
+<polygon class="cone" id="gcone" points="290,0 410,0 650,252 10,252" fill="url(#coneG)"/>
+<rect y="248" width="700" height="52" fill="#0b031a"/>
+<ellipse cx="330" cy="252" rx="340" ry="44" fill="url(#floorG)"/>
+${part(4,true)}
+<ellipse cx="330" cy="250" rx="300" ry="20" fill="#241044" stroke="#22E5D4" stroke-opacity=".4" stroke-width="1.5"/>
+<ellipse class="ring" cx="330" cy="250" rx="286" ry="15" fill="none" stroke="#FFC857" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 18"/>
+<g id="grig">
+ <g mask="url(#refMask)" opacity=".3" class="refl" style="pointer-events:none"><g transform="translate(0 496) scale(1 -1)">${car(false)}</g></g>
+ <ellipse cx="330" cy="249" rx="272" ry="6" fill="#000" fill-opacity=".6" filter="url(#soft)"/>
+ ${car(true)}
+ ${tags()}
+</g>
+${part(6,true)}
+<g id="gfx" style="pointer-events:none"></g>`;
+}
+const GTICKS=Array.from({length:11},(_,i)=>{const a=Math.PI+i*Math.PI/10,c=Math.cos(a),s=Math.sin(a);return `<line x1="${110+60*c}" y1="${112+60*s}" x2="${110+67*c}" y2="${112+67*s}" stroke="#FFF6E9" stroke-opacity=".45" stroke-width="2"/>`}).join("");
+/* חלקים שהנער קיבל אבל עוד לא פתח את הקופסה שלהם. נשמרים ב־enu-pending */
+let PEND=[];try{const p=JSON.parse(localStorage.getItem("enu-pending")||"[]");if(Array.isArray(p))PEND=p.map(Number)}catch(e){}
+const savePend=()=>{try{localStorage.setItem("enu-pending",JSON.stringify(PEND))}catch(e){}};
+const pend=()=>PEND.filter(k=>G.parts.includes(k));                         /* רק חלקים שבאמת במוסך */
+const addPend=k=>{if(!PEND.includes(k)){PEND=[...PEND,k];savePend()}};
+const dropPend=k=>{PEND=PEND.filter(x=>x!==k);savePend()};
+const shown=()=>G.parts.filter(k=>!PEND.includes(k));                       /* החלקים שכבר מורכבים על המכונית */
+/* מה כתוב מתחת לשם החלק באריח: התפקוד והשיא, ובטורבו כמה פעמים הופעל */
+const tileNote=k=>PEND.includes(k)&&G.parts.includes(k)?"מחכה לך בקופסה":k===TURBO_I?turboTimes(G.turbo):F[k][0]+(G.best[k]!=null?` · שיא ${G.best[k]}/5`:"");
+const tileHtml=k=>{const on=shown().includes(k);return `<button class="gtile ${on?"on":"miss"}" data-gk="${k}" style="--c:${COL[k]}"><span class="ti">${icon(k,on?COL[k]:"#ffffff66",24)}</span><span><b>${PARTS[k][0]}</b><small>${tileNote(k)}</small></span></button>`};
+const meterTxt=n=>n===10?"המכונית מוכנה למסלול!":n===9?"עוד חלק אחד והמכונית יוצאת למסלול!":`עוד ${10-n} חלקים והמכונית יוצאת למסלול`;
+function garageHtml(){
+ const n=shown().length,name=CODE?CODE.name:nick(S.name);
+ return `<p class="eyebrow">המוסך</p><h1>${name?"המוסך של "+esc(name):"המוסך שלי"}</h1><p class="gcount"><span id="gcount">${n} מתוך 10 חלקים</span>${G.num?`<span class="rn" aria-label="מספר מירוץ ${G.num}">${G.num}</span>`:""}</p>
+ ${FLASH?`<p class="done">${FLASH}</p>`:""}
+ <div class="gstage" id="gstage"><svg id="gsv" viewBox="0 0 700 300" role="img" aria-label="המכונית שלי: ${n} חלקים מתוך 10">${stageSvg()}</svg><div class="gbanner" id="gbanner"></div></div>
+ <p class="gstatus" id="gstatus" aria-live="polite">נוגעים בחלק במכונית כדי לראות מה הוא</p>
+ <button class="btn ghost gxray hidden" id="gxray">מבט רנטגן</button>
+ <div class="gmeter"><svg viewBox="0 0 220 130" aria-hidden="true">
+  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#22E5D4"/><stop offset=".55" stop-color="#FFC857"/><stop offset="1" stop-color="#FF2E88"/></linearGradient></defs>
+  <path d="M30 112 A80 80 0 0 1 190 112" fill="none" stroke="#ffffff1c" stroke-width="16" stroke-linecap="round"/>
+  <path id="gval" d="M30 112 A80 80 0 0 1 190 112" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.33 400" stroke-dashoffset="251.33"/>
+  <g>${GTICKS}</g><g id="gnd"><path d="M106 112 L110 46 L114 112 Z" fill="#FFF6E9"/></g>
+  <circle cx="110" cy="112" r="9" fill="#FF2E88"/><circle cx="110" cy="112" r="3.5" fill="#1B0A33"/></svg>
+  <div><span class="gpct" id="gpct">0%</span><div class="gmlabel">מוכנות למסלול</div>
+  <div class="gmtxt" id="gmtxt">${meterTxt(n)}</div></div></div>
+ <h2 class="gsec">החלקים שלי</h2>
+ <div class="gtiles">${PARTS.map((p,k)=>tileHtml(k)).join("")}</div>
+ <p class="sub" style="margin-top:16px">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו. את מנוע הטורבו מקבלים כשמפעילים טורבו במקצה.</p>
+ <p class="sub">${CODE?`המוסך של <b>${esc(CODE.name)}</b> שמור אצל המנחה.`:"המוסך שמור כרגע רק בטלפון הזה."}</p>`}
+/* מדליקים במכונית את החלקים שכבר מורכבים */
+function gLight(){
+ const sv=$("gsv");if(!sv)return;const s=shown();
+ for(const g of sv.querySelectorAll(".pt")){const on=s.includes(+g.dataset.k);g.classList.toggle("on",on);g.classList.toggle("miss",!on)}
+ for(const g of sv.querySelectorAll(".ptag"))g.classList.toggle("on",s.includes(+g.dataset.k));
+ for(const t of sv.querySelectorAll(".rnum"))t.textContent=G.num||"?"}                /* מספר המירוץ על הדלת */
+/* אחרי שהמסך צויר: מדליקים את החלקים, מזיזים את המד, פותחים קופסה שמחכה, ומציגים את הסיום אם צריך */
+function gMount(){
+ if(!$("gsv"))return;
+ gLight();gMeter(shown().length/10);
+ if(GBUSY)return;
+ if(pend().length){GBUSY=true;setTimeout(()=>{if(S.step===7&&pend().length)openCrate(pend()[0]);else GBUSY=false},RM?0:700);return}
+ if(shown().length<10)return;
+ if(FIN){gPainted();return}
+ GBUSY=true;(async()=>{try{await sleep(500);await toStage();await finale();setFin()}finally{GBUSY=false}})();
+}
+function gMeter(to,from=0){
+ const GL=251.33,set=v=>{const val=$("gval");if(!val)return;val.style.strokeDashoffset=GL*(1-v);val.style.opacity=v>0?1:0;$("gnd").setAttribute("transform",`rotate(${-90+180*v} 110 112)`);$("gpct").textContent=Math.round(v*100)+"%"};
+ if(RM){set(to);return}
+ const t0=performance.now(),D=1000,st=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);set(from+(to-from)*e);if(p<1)requestAnimationFrame(st)};
+ set(from);requestAnimationFrame(st)}
+
+/* ---------- קופסת החלקים: נפתחת, החלק מסתובב, ואחרי "להרכיב" הוא עף למקום במכונית ---------- */
+let PENDK=null;
+function openCrate(k){
+ PENDK=k;const crate=$("crate");
+ crate.className="crate idle";$("cstage").classList.remove("hidden");$("rstage").classList.add("hidden");$("rays").classList.remove("on");$("disc").classList.remove("go");
+ $("ov").classList.remove("hidden");crate.focus()}
+async function crateOpen(){
+ const crate=$("crate"),disc=$("disc"),k=PENDK;if(crate.classList.contains("open")||k==null)return;
+ crate.classList.remove("idle");crate.classList.add("open");
+ await sleep(430);
+ $("flash").animate([{opacity:0},{opacity:.85},{opacity:0}],{duration:RM?1:450});
+ await sleep(130);
+ $("cstage").classList.add("hidden");$("rstage").classList.remove("hidden");$("rays").classList.add("on");
+ disc.style.setProperty("--c",COL[k]);$("discIcon").setAttribute("d",PARTS[k][1]);
+ $("rName").textContent=PARTS[k][0];
+ $("rSub").textContent=k===TURBO_I?"על הפעלת טורבו במקצה":`על כרטיס ב${F[k][0]} · ${F[k][1]}`;
+ $("rUp").innerHTML=`המוכנות למסלול עולה ל־<bdi dir="ltr">${(shown().length+1)*10}%</bdi>`;
+ void disc.offsetWidth;disc.classList.add("go");
+ setTimeout(()=>$("install").focus(),RM?0:1700)}
+let VB=[0,0,700,300];
+function camera(to,D){
+ const sv=$("gsv"),from=VB.slice();VB=to.slice();
+ return new Promise(res=>{
+  if(RM||!sv){if(sv)sv.setAttribute("viewBox",to.join(" "));res();return}
+  const t0=performance.now(),st=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sv.setAttribute("viewBox",from.map((v,i)=>(v+(to[i]-v)*e).toFixed(2)).join(" "));if(p<1)requestAnimationFrame(st);else res()};
+  requestAnimationFrame(st)})}
+function zoomBox(k){const[cx,cy]=ANCH[k],w=300,h=w*3/7;return[Math.max(0,Math.min(700-w,cx-w/2)),Math.max(0,Math.min(300-h,cy-h/2)),w,h]}
+function fly(k,r){
+ const f=document.createElement("div");f.className="flyer";f.style.setProperty("--c",COL[k]);f.innerHTML=icon(k,"#1B0A33",56);document.body.append(f);
+ const sx=innerWidth/2-55,sy=innerHeight/2-55,tx=r.left+r.width/2-55,ty=r.top+r.height/2-55;
+ return f.animate([{transform:`translate(${sx}px,${sy}px) scale(1)`},{transform:`translate(${(sx+tx)/2}px,${Math.min(sy,ty)-90}px) scale(.8)`,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3)`,opacity:.9}],{duration:RM?1:850,easing:"cubic-bezier(.45,0,.25,1)"}).finished.then(()=>f.remove())}
+function burst(k){
+ const fx=$("gfx");if(!fx)return;
+ for(const[x,y]of(k===1?WX.map(x=>[x,WY]):[ANCH[k]])){
+  const ring=mkEl("circle",{cx:x,cy:y,r:10,fill:"none",stroke:COL[k],"stroke-width":3,"vector-effect":"non-scaling-stroke"});
+  ring.style.transformBox="fill-box";ring.style.transformOrigin="center";fx.append(ring);
+  ring.animate([{transform:"scale(.3)",opacity:1},{transform:"scale(5)",opacity:0}],{duration:RM?1:900,easing:"cubic-bezier(.2,.7,.3,1)"}).finished.then(()=>ring.remove());
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2,d=22+Math.random()*22,s=mkEl("circle",{cx:x,cy:y,r:2,fill:i%2?"#FFF6E9":COL[k]});fx.append(s);
+   s.animate([{transform:"translate(0px,0px)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:RM?1:800,easing:"ease-out"}).finished.then(()=>s.remove())}}}
+async function install(){
+ const k=PENDK;if(k==null)return;PENDK=null;
+ $("ov").classList.add("hidden");
+ try{
+  if(S.step!==7){goTab("garage");await sleep(50)}
+  await toStage();await sleep(150);
+  await camera(zoomBox(k),700);
+  const el=k===1?$("gp1")?.querySelector("circle"):$("gp"+k);
+  if(el)await fly(k,el.getBoundingClientRect());
+  const before=shown().length;
+  dropPend(k);gLight();
+  for(const g of document.querySelectorAll(`#gsv .pt[data-k="${k}"]`)){g.classList.add("pop");setTimeout(()=>g.classList.remove("pop"),900)}
+  const tg=document.querySelector(`#gsv .ptag[data-k="${k}"]`);if(tg){tg.classList.add("pop");setTimeout(()=>tg.classList.remove("pop"),1100)}
+  burst(k);gMeter(shown().length/10,before/10);
+  const n=shown().length,t=document.querySelector(`.gtile[data-gk="${k}"]`);
+  if(t){t.outerHTML=tileHtml(k);document.querySelector(`.gtile[data-gk="${k}"]`).classList.add("new")}
+  if($("gcount"))$("gcount").textContent=`${n} מתוך 10 חלקים`;if($("gmtxt"))$("gmtxt").textContent=meterTxt(n);
+  gStatus(`${PARTS[k][0]} הותקן במכונית!`);tabDot();
+  await sleep(1300);
+  await camera([0,0,700,300],750);
+  if(pend().length){await sleep(400);openCrate(pend()[0]);return}       /* עוד קופסה מחכה: GBUSY נשאר */
+  if(n===10&&!FIN){await sleep(500);await finale();setFin()}
+ }catch(e){}
+ GBUSY=false}
+/* מוסך אחר בטלפון הזה ("זה לא המוסך שלי" או שחזור מוסך): בלי קופסאות שמחכות, והסיום יוצג מחדש */
+function gReset(){PEND=[];savePend();FIN=false;try{localStorage.removeItem("enu-fin")}catch(e){}}
+/* נקודה ורודה על הלשונית "מוסך" כשיש קופסה שמחכה */
+function tabDot(){const d=$("gdot");if(d)d.classList.toggle("hidden",!pend().length)}
+function gPainted(){                           /* מכונית שכבר סיימה: צבועה, עם פנסים, ועם כפתור "מבט רנטגן" */
+ const sv=$("gsv");$("gpaint").setAttribute("width",700);sv.classList.add("painted","lit");$("gcone").classList.add("hot");
+ const x=$("gxray");x.classList.remove("hidden");x.textContent="מבט רנטגן";
+ gStatus("המכונית מוכנה למסלול! במבט רנטגן רואים שוב את כל החלקים")}
+const gStatus=t=>{const s=$("gstatus");if(s)s.textContent=t};
+function gBanner(t){const b=$("gbanner");if(!b)return;if(t){b.textContent=t;b.classList.add("on")}else b.classList.remove("on")}
+function gSelect(k){
+ for(const g of document.querySelectorAll(`#gsv .pt[data-k="${k}"]`)){g.classList.remove("sel");void g.getBoundingClientRect();g.classList.add("sel")}
+ clearTimeout(gSelect.t);gSelect.t=setTimeout(()=>document.querySelectorAll("#gsv .pt.sel").forEach(g=>g.classList.remove("sel")),1700);
+ const p=PARTS[k][0];
+ gStatus(G.parts.includes(k)?(k===TURBO_I?`${p} · ${turboTimes(G.turbo)} · כבר במכונית`:`${p} · ${F[k][0]} (${F[k][1]}) · כבר במכונית`):k===TURBO_I?`${p} · עדיין חסר. מקבלים אותו כשמפעילים טורבו במקצה`:`${p} · עדיין חסר. מקבלים אותו על כרטיס ב${F[k][0]}`)}
+/* מביאים את האולם לאמצע המסך (אנימציה משלנו: גלילה חלקה לא אמינה בכל הדפדפנים) */
+function toStage(){
+ const el=$("gstage");if(!el)return Promise.resolve();
+ const r=el.getBoundingClientRect(),from=scrollY,to=Math.max(0,from+r.top-Math.max(0,(innerHeight-r.height)/2)),D=Math.min(700,Math.abs(to-from));
+ return new Promise(res=>{
+  if(RM||D<5){scrollTo(0,to);res();return}
+  const t0=performance.now(),st=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);scrollTo(0,from+(to-from)*e);if(p<1)requestAnimationFrame(st);else res()};
+  requestAnimationFrame(st)})}
+/* ---------- הסיום: כל 10 החלקים ---------- */
+function sweep(to,D){
+ const pr=$("gpaint"),fx=$("gfx");if(!pr)return Promise.resolve();
+ const from=+pr.getAttribute("width"),T=to*700;
+ return new Promise(res=>{
+  if(RM){pr.setAttribute("width",T);res();return}
+  const scan=mkEl("rect",{x:from-2,y:90,width:4,height:140,fill:"#FFF6E9",filter:"url(#glow)"});fx.append(scan);
+  const t0=performance.now(),st=t=>{const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,w=from+(T-from)*e;pr.setAttribute("width",w);scan.setAttribute("x",w-2);
+   if(p<1)requestAnimationFrame(st);else{scan.remove();res()}};
+  requestAnimationFrame(st)})}
+function puffs(fx){
+ for(let i=0;i<5;i++){const c=mkEl("circle",{cx:598,cy:214,r:5,fill:"#E3CFEF","fill-opacity":.55});c.style.transformBox="fill-box";c.style.transformOrigin="center";fx.append(c);
+  c.animate([{transform:"translate(0px,0px) scale(.6)",opacity:.9},{transform:`translate(${30+i*8}px,${-10-i*3}px) scale(3.4)`,opacity:0}],{duration:900,delay:i*130,easing:"ease-out",fill:"backwards"}).finished.then(()=>c.remove())}}
+function speedLines(fx){
+ for(let i=0;i<14;i++){const y=60+Math.random()*180,l=mkEl("rect",{x:700,y,width:60+Math.random()*90,height:2,rx:1,fill:i%3?"#FFF6E9":"#22E5D4","fill-opacity":.7});fx.append(l);
+  l.animate([{transform:"translateX(0px)",opacity:0},{opacity:1,offset:.3},{transform:"translateX(-900px)",opacity:0}],{duration:650,delay:Math.random()*450,easing:"linear",fill:"backwards"}).finished.then(()=>l.remove())}}
+function confetti(){
+ const st=$("gstage");if(RM||!st)return;const H=st.clientHeight;
+ for(let i=0;i<80;i++){const s=document.createElement("i");s.className="cf";s.style.background=COL[i%10];s.style.left=Math.random()*100+"%";st.append(s);
+  s.animate([{transform:"translate(0px,-20px) rotate(0deg)"},{transform:`translate(${(Math.random()-.5)*120}px,${H+20}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1200,delay:Math.random()*400,easing:"cubic-bezier(.3,.6,.6,1)",fill:"backwards"}).finished.then(()=>s.remove())}}
+async function finale(){
+ const sv=$("gsv"),rig=$("grig"),fx=$("gfx");if(!sv)return;
+ gBanner("כל 10 החלקים במקום!");gStatus("כל 10 החלקים במקום!");
+ await sleep(1400);gBanner("");
+ $("gcone").classList.add("hot");
+ await sweep(1,1400);
+ sv.classList.add("painted");
+ await sleep(250);sv.classList.add("lit");
+ await sleep(600);
+ if(!RM){
+  const sh=[];for(let i=0;i<14;i++)sh.push({transform:`translate(${(i%2?1:-1)*1.3}px,${(i%3-1)*.9}px)`});sh.push({transform:"translate(0px,0px)"});
+  puffs(fx);
+  await rig.animate(sh,{duration:900}).finished;
+  speedLines(fx);
+  await rig.animate([{transform:"translateX(0px)"},{transform:"translateX(-920px)"}],{duration:850,easing:"cubic-bezier(.6,0,.9,.6)"}).finished;
+  rig.style.transform="translateX(920px)";
+  await sleep(350);
+  await rig.animate([{transform:"translateX(920px)"},{transform:"translateX(-14px)",offset:.85},{transform:"translateX(0px)"}],{duration:1400,easing:"cubic-bezier(.15,.75,.3,1)"}).finished;
+  rig.style.transform="";
+ }
+ gBanner(G.num?`מספר ${G.num} מוכן למסלול!`:"המכונית מוכנה למסלול!");
+ confetti();gPainted();
+ setTimeout(()=>gBanner(""),3600)}
+async function xray(){
+ const sv=$("gsv"),x=$("gxray");if(!sv||GBUSY)return;GBUSY=true;
+ try{
+  if(sv.classList.contains("painted")){sv.classList.remove("painted");await sweep(0,900);x.textContent="מבט רגיל";gStatus("מבט רנטגן: רואים את כל החלקים בתוך המכונית")}
+  else{await sweep(1,900);sv.classList.add("painted");x.textContent="מבט רנטגן";gStatus("")}
+ }finally{GBUSY=false}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app");
 const goalList=()=>S.fn==null?[]:S.goals.map(g=>g===-1?S.own.trim():F[S.fn][2][g]).filter(Boolean);
 const goalText=()=>goalList().join(" · ");
 const goalsHtml=()=>goalList().map(g=>`<div class="goal">${esc(g)}</div>`).join("");
 
-/* logo mark */
-{const xs=[30,190,350,510,670],d=67.6,f=135,P=[[0,240],[4,240]];
+/* logo mark (גם בראש העמוד וגם על דלת המכונית) */
+const MARK=(()=>{const xs=[30,190,350,510,670],d=67.6,f=135,P=[[0,240],[4,240]];
  for(const k of[1,3])for(const y of[240-d-f,240-d,240+d,240+d+f])P.push([k,y]);
  for(const y of[240-2*d,240,240+2*d])P.push([2,y]);
  let h="";for(const a of P)for(const b of P){const ax=xs[a[0]],bx=xs[b[0]];if(ax>bx||(ax===bx&&a[1]>=b[1]))continue;
   const dx=bx-ax,dy=Math.abs(a[1]-b[1]);if((dx===0&&Math.abs(dy-f)<1)||(dx===160&&Math.abs(dy-d)<1))h+=`<line x1="${ax}" y1="${a[1]}" x2="${bx}" y2="${b[1]}"/>`}
- document.getElementById("mk").innerHTML=h}
+ return h})();
+document.getElementById("mk").innerHTML=MARK;
 
 function lane(){if(S.step>=7){document.getElementById("lane").innerHTML="";return}document.getElementById("lane").innerHTML=Array.from({length:STEPS},(_,i)=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}
 
@@ -236,9 +682,7 @@ function render(){
   <label for="nm">שם פרטי או כינוי</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="בלי שם משפחה" autocomplete="off"></div>
   ${nav(null,1,S.fn!=null)}`}
  else if(S.step===7){
-  h=`<p class="eyebrow">המוסך</p><h1>המכונית שלי</h1>${FLASH?`<p class="done">${FLASH}</p>`:""}<p class="sub">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו. את מנוע הטורבו מקבלים כשמפעילים טורבו במקצה.</p>
-  <p class="sub">${CODE?`המוסך של <b>${esc(CODE.name)}</b> שמור אצל המנחה.`:"המוסך שמור כרגע רק בטלפון הזה."}</p>
-  ${garage()}${nav(null,0,true,"חזרה לכרטיס")}
+  h=`${garageHtml()}${nav(null,0,true,"חזרה לכרטיס")}
   ${CODE?`<button class="linkbtn" id="gout">זה לא המוסך שלי</button>`:`<button class="linkbtn" data-go="8">לשמור את המוסך אצל המנחה</button>`}`;FLASH=""}
  else if(S.step===8){
   h=`<p class="eyebrow">לפני שמתחילים</p><h1>המוסך שלי</h1><p class="sub">על כל כרטיס שממלאים מקבלים חלק למכונית. המוסך נשמר אצל המנחה, כדי שהמכונית לא תלך לאיבוד גם כשמחליפים טלפון.</p>
@@ -250,6 +694,12 @@ function render(){
   <p class="sub">${make?"בוחרים כינוי ומספר סודי בן 4 ספרות. שמרו את המספר בראש: בעזרתו מחזירים את המוסך בכל טלפון.":"מקישים את אותו כינוי ואותו מספר סודי שבחרתם כשפתחתם את המוסך."}</p>
   <div class="panel"><label for="gnick">שם פרטי או כינוי</label><input type="text" id="gnick" value="${esc(GF.nick)}" placeholder="בלי שם משפחה" autocomplete="off">
   <label for="gpin">מספר סודי (4 ספרות)</label><input type="text" id="gpin" value="${esc(GF.pin)}" inputmode="numeric" maxlength="4" placeholder="4 ספרות" autocomplete="off">
+  ${make?`<label for="gnum">מספר מירוץ, מ־1 עד 99</label>
+  <div class="numrow"><button class="nb" data-num="1" aria-label="מספר גדול יותר">+</button>
+  <input type="text" id="gnum" value="${esc(GF.num)}" inputmode="numeric" maxlength="2" placeholder="?" autocomplete="off">
+  <button class="nb" data-num="-1" aria-label="מספר קטן יותר">−</button>
+  <svg class="roundel" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#FFF6E9" stroke="#FF2E88" stroke-width="7"/><text id="gnumPrev" x="60" y="80" text-anchor="middle" font-family="Rubik,Arial" font-weight="900" font-style="italic" font-size="58" fill="#1B0A33">${GF.num||"?"}</text></svg></div>
+  <p class="note">מספר המירוץ יופיע על המכונית שלך. הוא לא המספר הסודי.</p>`:""}
   <p class="toast" id="gmsg" aria-live="polite">${GF.busy?"רגע...":esc(GF.msg)}</p></div>
   <div class="nav"><button class="btn ghost" data-go="8">חזרה</button><button class="btn" id="${make?"gcreate":"gfind"}" ${GF.busy?"disabled":""}>${make?"פותחים מוסך":"מחזירים את המוסך"}</button></div>`}
  else if(S.step===1){
@@ -279,9 +729,9 @@ function render(){
  else{
   const helps=[...S.help.map(i=>HELP[i]),S.helpOwn.trim()].filter(Boolean).join(", ")||"—";
   const R2=S.result||{};const pi=S.fn;
-  const rw=`<div class="panel reward" style="border-color:${PCOL[pi]}"><div class="big">${icon(pi,PCOL[pi],48)}</div>${R2.newPart?`<h2>קיבלת חלק חדש: ${PARTS[pi][0]}!</h2>`:`<h2>${PARTS[pi][0]} כבר במוסך שלך</h2><p>כדי להשיג חלק חדש, נסו בפעם הבאה להתאמן על תפקוד אחר.</p>`}
+  const rw=`<div class="panel reward" style="border-color:${COL[pi]}"><div class="big">${icon(pi,COL[pi],48)}</div>${R2.newPart?`<h2>קיבלת חלק חדש: ${PARTS[pi][0]}!</h2>`:`<h2>${PARTS[pi][0]} כבר במוסך שלך</h2><p>כדי להשיג חלק חדש, נסו בפעם הבאה להתאמן על תפקוד אחר.</p>`}
   ${R2.first?`<p>פעם ראשונה ב${fn[0]}. מכאן מודדים שיפור.</p>`:R2.pb?`<p class="pb">שיא אישי חדש ב${fn[0]}! עלית מ־${R2.prev} ל־${S.rate}</p>`:S.rate===R2.prev?`<p>השתווית לשיא שלך ב${fn[0]}: ${R2.prev} מתוך 5</p>`:`<p>השיא שלך ב${fn[0]} הוא ${R2.prev} מתוך 5. בפעם הבאה אפשר לנסות לשבור אותו.</p>`}</div>`
-  +(R2.turbo?`<div class="panel reward" style="border-color:${PCOL[TURBO_I]};margin-top:14px">${R2.newTurbo?`<div class="big">${icon(TURBO_I,PCOL[TURBO_I],48)}</div><h2>וגם קיבלת את מנוע הטורבו!</h2><p>הפעלת טורבו במקצה.</p>`:`<h2>הפעלת טורבו!</h2>`}<p class="pb">${turboTimes(G.turbo)}</p></div>`:"");
+  +(R2.turbo?`<div class="panel reward" style="border-color:${COL[TURBO_I]};margin-top:14px">${R2.newTurbo?`<div class="big">${icon(TURBO_I,COL[TURBO_I],48)}</div><h2>וגם קיבלת את מנוע הטורבו!</h2><p>הפעלת טורבו במקצה.</p>`:`<h2>הפעלת טורבו!</h2>`}<p class="pb">${turboTimes(G.turbo)}</p></div>`:"");
   h=rw+`<p class="eyebrow" style="margin-top:18px">הכרטיס שלי</p><h1>סיכום המקצה${S.name?" של "+esc(S.name):""}</h1><p class="sub">${new Date().toLocaleDateString("he-IL")}</p>
   <div class="panel summary"><dl>
   <div><dt>התפקוד שהתאמנתי עליו</dt><dd>${fn[0]} · ${fn[1]}</dd></div>
@@ -292,10 +742,14 @@ function render(){
   <div><dt>איפה זה יעזור לי</dt><dd>${S.where.map(i=>WHERE[i]).join(", ")}${S.whereTxt.trim()?" · "+esc(S.whereTxt.trim()):""}</dd></div>
   </dl></div>
   ${R2.sync?`<p class="toast" id="sync" aria-live="polite">${SYNC[R2.sync]}</p>`:""}
-  <div class="nav one"><button class="btn" id="again">כרטיס חדש</button></div>${garage()}`}
+  <div class="nav one"><button class="btn" id="again">כרטיס חדש</button></div>
+  <button class="linkbtn" id="togarage">למוסך שלי · ${G.parts.length} מתוך 10 חלקים</button>`;
+  if(pend().length)h=h.replace(`<p class="eyebrow" style="margin-top:18px">`,`<button class="btn wide" id="togarage2">${pend().length>1?"החלקים מחכים לך במוסך":"החלק מחכה לך במוסך"}</button><p class="eyebrow" style="margin-top:18px">`)}
  app.innerHTML=h;save();
  const onCard=S.step<=6;
  for(const t of document.querySelectorAll(".tab")){const on=(t.dataset.tab==="card")===onCard;if(on)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
+ tabDot();
+ if(S.step===7)gMount();
 }
 
 /* לשוניות: עוברים בין הכרטיס למוסך. הכרטיס נשאר באותו שלב שבו עזבו אותו */
@@ -304,8 +758,15 @@ function goTab(t){
  else{if(S.step<=6)S.cs=S.step;S.step=7}
  render();window.scrollTo(0,0)}
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)goTab(b.dataset.tab)});
+$("crate").addEventListener("click",crateOpen);
+$("install").addEventListener("click",install);
 
 app.addEventListener("click",e=>{
+ /* המוסך: נגיעה בחלק במכונית או באריח מאירה את החלק ומסבירה מה הוא */
+ const pt=e.target.closest("#gsv .pt");if(pt&&!pt.closest(".refl")){gSelect(+pt.dataset.k);return}
+ const gt=e.target.closest(".gtile");if(gt){toStage().then(()=>gSelect(+gt.dataset.gk));return}
+ if(e.target.closest("#gxray")){xray();return}
+ if(e.target.closest("#togarage,#togarage2")){goTab("garage");return}
  const b=e.target.closest("button,[data-r]");if(!b)return;
  if(b.dataset.fn!=null){const i=+b.dataset.fn;if(S.fn!==i){S.fn=i;S.goals=[]}render();return}
  if(b.dataset.goal!=null){const g=+b.dataset.goal;if(S.goals.includes(g))S.goals=S.goals.filter(x=>x!==g);else if(S.goals.length<2)S.goals=[...S.goals,g];else{const c=app.querySelector(".count");if(c)c.textContent="אפשר לבחור עד 2. מורידים אחת כדי לבחור אחרת.";return}render();if(g===-1&&S.goals.includes(-1))document.getElementById("own").focus();return}
@@ -319,6 +780,7 @@ app.addEventListener("click",e=>{
    S.result={newPart:!G.parts.includes(i),first:prev==null,prev:prev,pb:prev!=null&&S.rate>prev,turbo:tOn,newTurbo:tOn&&!G.parts.includes(TURBO_I)};
    if(!G.parts.includes(i))G.parts=[...G.parts,i];if(prev==null||S.rate>prev)G.best={...G.best,[i]:S.rate};G.cards=(G.cards||0)+1;
    if(tOn){if(!G.parts.includes(TURBO_I))G.parts=[...G.parts,TURBO_I];G.turbo=(+G.turbo||0)+1}saveG();
+   if(S.result.newPart)addPend(i);if(S.result.newTurbo)addPend(TURBO_I);    /* החלקים מחכים בקופסה במוסך */
    const ts=Date.now();S.result.id=newId();S.result.sync="sending";
    saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
     help:[...S.help.map(k=>HELP[k]),S.helpOwn.trim()].filter(Boolean).join(", "),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
@@ -326,15 +788,19 @@ app.addEventListener("click",e=>{
    S.step=to;render();window.scrollTo(0,0);flush();return}
   if(to===9||to===10){GF.msg="";if(!GF.nick)GF.nick=S.name}
   S.step=to;render();window.scrollTo(0,0);return}
+ if(b.dataset.num!=null){let n=(parseInt(GF.num,10)||0)+ +b.dataset.num;if(n<1)n=99;if(n>99)n=1;GF.num=String(n);   /* + / − של מספר המירוץ, מסתובב בין 1 ל־99 */
+  const i=$("gnum");if(i)i.value=GF.num;$("gnumPrev").textContent=GF.num;return}
  if(b.id==="gcreate"||b.id==="gfind"){if(!GF.busy)garageCode(b.id==="gcreate");return}
  if(b.id==="glater"){setLater();goTab("card");return}
- if(b.id==="gout"){CODE=null;saveCode();setG({},true);S.name="";S.step=8;render();window.scrollTo(0,0);return}
+ if(b.id==="gout"){CODE=null;saveCode();setG({},true);gReset();S.name="";S.step=8;render();window.scrollTo(0,0);return}
  if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
 });
 app.addEventListener("input",e=>{
  const id=e.target.id,v=e.target.value;
+ if(GF.msg&&/^g(nick|pin|num)$/.test(id)){GF.msg="";const m=$("gmsg");if(m)m.textContent=""}   /* מתקנים: ההודעה הקודמת נעלמת */
  if(id==="gnick"){GF.nick=v;return}
  if(id==="gpin"){GF.pin=v.replace(/\D/g,"").slice(0,4);if(e.target.value!==GF.pin)e.target.value=GF.pin;return}
+ if(id==="gnum"){GF.num=v.replace(/\D/g,"").replace(/^0+/,"").slice(0,2);if(e.target.value!==GF.num)e.target.value=GF.num;$("gnumPrev").textContent=GF.num||"?";return}
  if(id==="nm")S.name=v;else if(id==="own")S.own=v;else if(id==="ho")S.helpOwn=v;else if(id==="wt")S.whereTxt=v;
  save();
  const next=app.querySelector(".nav .btn:not(.ghost)");
