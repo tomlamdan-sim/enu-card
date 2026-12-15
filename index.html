@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כרטיס מטרה למקצה</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Varela+Round&display=swap">
+<style>
+/* VOICE: a coach's pit-lane card for a teenager — short, direct, encouraging, no forms-feel
+   IDEA: a race-day dashboard card the driver fills before and after a heat
+   PICTURE: the nine glowing function tiles, then a big tappable speedometer for the self-rating
+   COLOUR and TYPE: the deck's night-to-sunset palette (night purple, hot pink, teal, orange, gold, cream); Rubik heavy slanted titles, Varela Round for the centre's logo
+   LAYOUT: one calm column, one step per screen, progress lane at top, big 44px+ targets, works on phone and tablet */
+:root{color-scheme:dark;--bg:#1B0A33;--bg2:#2A0B4D;--card:#170630;--chip:#2C0F52;--ink:#FFF6E9;--soft:#E3CFEF;--pink:#FF2E88;--teal:#22E5D4;--orange:#FF8C42;--gold:#FFC857}
+*{box-sizing:border-box;min-width:0}
+html{background:#D2456E}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;background:linear-gradient(180deg,#1B0A33 0%,#3A1366 60%,#8E2A7B 88%,#D2456E 100%);overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.logo{display:flex;flex-direction:column;align-items:center;font-family:'Varela Round',Arial,sans-serif;line-height:1.15;text-align:center}
+.logo svg{width:56px;height:38px}.logo b{font-weight:400;font-size:17px}.logo small{font-size:11px;opacity:.9}
+.lane{flex:1;display:flex;gap:6px}
+.lane i{flex:1;height:8px;border-radius:4px;background:#ffffff22}
+.lane i.on{background:linear-gradient(90deg,var(--teal),var(--pink))}
+h1{font-weight:900;font-size:clamp(30px,6vw,44px);line-height:1.05;margin:6px 0 6px;transform:skew(-8deg);text-shadow:3px 3px 0 var(--pink);text-wrap:balance}
+.eyebrow{color:var(--teal);font-weight:700;font-size:15px;margin:0}
+.sub{color:var(--soft);margin:0 0 20px}
+.panel{background:var(--card);border:2px solid var(--teal);border-radius:18px;padding:20px;box-shadow:0 0 24px #22E5D444}
+.panel.p{border-color:var(--pink);box-shadow:0 0 24px #FF2E8844}.panel.o{border-color:var(--orange);box-shadow:0 0 24px #FF8C4244}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--chip);border:2px solid transparent;min-height:76px}
+.tile b{font-size:17px}.tile span{font-size:14px;color:var(--teal)}
+.tile[aria-pressed=true]{border-color:var(--gold);background:#3E1670;box-shadow:0 0 18px #FFC85766}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt,.chipb{all:unset;cursor:pointer;padding:13px 16px;border-radius:14px;background:var(--chip);border:2px solid transparent;min-height:22px}
+.opt[aria-pressed=true],.chipb[aria-pressed=true]{border-color:var(--gold);background:#3E1670}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chipb{border-radius:999px;padding:11px 18px}
+.tile:focus-visible,.opt:focus-visible,.chipb:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--chip);border:2px solid #ffffff22;border-radius:12px;padding:12px 14px}
+input::placeholder{color:#cdb8e0aa}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:20px}
+.btn{font:inherit;font-weight:800;font-size:18px;border:0;border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;background:var(--gold);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff44}
+.btn:disabled{opacity:.4;cursor:default}
+.go{text-align:center;padding:28px 10px}.go h1{text-shadow:3px 3px 0 var(--teal)}
+.count{color:var(--gold);font-weight:700;margin:-12px 0 14px}
+.goals{display:flex;flex-direction:column;align-items:center;gap:8px}
+.goal{display:inline-block;margin-top:4px;background:var(--chip);border-radius:14px;padding:12px 18px;font-weight:600}
+.gauge{display:block;width:100%;max-width:440px;margin:0 auto}
+.gauge .seg{cursor:pointer;transition:opacity .2s}
+.rate{text-align:center;font-weight:900;font-size:28px;margin:4px 0 0;min-height:40px;color:var(--gold)}
+.summary dl{margin:0;display:grid;gap:12px}.summary dt{color:var(--teal);font-weight:700;font-size:15px}.summary dd{margin:0;font-size:18px}
+.btn.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:20px;background:#25D366;color:#0B2E1A;box-shadow:0 0 22px #25D36655}
+.garage{margin-top:14px}.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.ghead b{font-size:20px}.ghead span{color:var(--gold);font-weight:700}
+.car{display:block;width:100%;max-width:520px;margin:4px auto 10px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.part{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--chip);border:2px solid transparent;opacity:.55}
+.part.on{opacity:1}.part span{display:flex;flex-direction:column;line-height:1.25}.part small{color:var(--soft);font-size:13px}
+.reward{text-align:center;padding:18px}.reward .big{display:inline-flex;width:84px;height:84px;border-radius:42px;align-items:center;justify-content:center;background:#ffffff10;margin-bottom:8px}
+.reward h2{margin:4px 0;font-size:24px}.reward p{margin:4px 0;color:var(--soft)}.pb{color:var(--gold);font-weight:800}.done{text-align:center;font-weight:900;color:var(--gold);font-size:20px;margin:4px 0 12px}
+.linkbtn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:16px;color:var(--teal);font-weight:700;text-decoration:underline;min-height:44px;line-height:44px}
+.toast{color:var(--teal);font-weight:600;min-height:24px;margin-top:8px}
+.hidden{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="lane" id="lane" aria-hidden="true"></div>
+  <div class="logo" aria-label="מרכז ע.נ.ו – קידום אנשים להצלחה">
+    <svg viewBox="0 0 700 480" aria-hidden="true"><g stroke="#FFF6E9" stroke-width="22" stroke-linecap="round" fill="none" id="mk"></g></svg>
+    <b>מרכז ע.נ.ו</b><small>קידום אנשים להצלחה</small>
+  </div>
+</header>
+<main id="app"></main>
+</div>
+
+<script>
+{
+const F=[
+ ["ניהול מעברים","החלפת הילוכים",["מסתגל מהר כשמשנים מסלול או תנאים","חוזר לריכוז מהר אחרי הפסקה בין מקצים","כשמשהו לא עובד בפנייה, מנסה דרך אחרת","מתחיל מקצה חדש בלי להיתקע על הקודם","מקבל שינוי בהוראות בלי להתעצבן"]],
+ ["עיכוב תגובה","הבלם",["לא נכנס במתחרה, גם כשחותכים אותי","בולם לפני הפנייה ולא בתוכה","מחכה לאות הזינוק בלי לזנק מוקדם","לא לוחץ גז עד הסוף ביציאה מפנייה","לא עונה בעצבים למתחרה או לחבר"]],
+ ["יזימה","כפתור הסטרט",["מתחיל את המקצה בלי שיזכירו לי","מתכונן לבד: מושב, הגה, אוזניות","שואל את המדריך כשמשהו לא ברור","מציב לעצמי מטרה בלי שהמדריך מבקש","מנסה לעקוף כשיש הזדמנות"]],
+ ["ויסות רגשי","טמפרטורת המנוע",["אחרי טעות נושם וממשיך, בלי לנהוג בעצבים","מסיים את המקצה גם כשהוא לא הולך טוב","שם לב מתי אני מתחיל להתחמם, ונרגע","לא מאשים את המשחק או אחרים כשמשהו לא הולך","נשאר רגוע כשמישהו עוקף אותי"]],
+ ["תכנון וארגון","תוכנית המירוץ",["מתכנן מראש איפה לבלום ואיפה לעקוף","בוחר אסטרטגיה למקצה ונצמד אליה","מחלק את המקצה לחלקים עם מטרה לכל חלק","לומד את המסלול לפני שנוהג מהר","מחליט מראש מה אני עושה אם אני מאבד שליטה"]],
+ ["קשב מתמשך","מכל הדלק",["שומר על ריכוז עד ההקפה האחרונה","לא מתפזר כשיש רעש או הסחות מסביב","שומר על אותה רמה בכל ההקפות","שם לב לכל נקודת בלימה במסלול","לא מסתכל על אחרים בזמן שאני נוהג"]],
+ ["התארגנות עם חפצים","הפיט סטופ",["מכוון מושב, הגה ודוושות לפני הזינוק","מחזיר את הציוד למקום בסוף","מגיע לעמדה מוכן עם כל מה שצריך","שם את הטלפון במקום קבוע לפני המקצה","משאיר את העמדה מסודרת למי שבא אחריי"]],
+ ["זיכרון עבודה","הנווט שבראש",["זוכר את הטיפ של המדריך בכל הקפה","זוכר את סדר הפניות במסלול","מבצע את כל ההוראות שקיבלתי לפני המקצה","זוכר את המטרה שבחרתי לאורך כל המקצה","זוכר באיזו פנייה טעיתי בהקפה הקודמת"]],
+ ["בקרה וניטור","מסך הנתונים",["בודק את זמני ההקפה ומתקן","שם לב לטעות שחוזרת ומשנה משהו","שם לב איך הנהיגה שלי משפיעה על אחרים","שם לב כשאני נכנס מהר מדי לפנייה, ומתקן","בודק אחרי כל הקפה מה הלך טוב ומה פחות"]],
+ ["גיוס מאמץ","הטורבו",["מסיים את כל המקצה, גם כשהוא לא הולך טוב","ממשיך לתת את המקסימום גם במיקום נמוך","אחרי תאונה, חוזר ומנסה לשפר את ההקפה","נשאר עם אותה מטרה עד סוף המקצה","מנסה שוב פנייה שלא הצליחה לי"]]
+];
+const PARTS=[["תיבת הילוכים","M6 4v16M12 4v16M18 4v8M6 12h12"],["בלמים","M12 3a9 9 0 1 0 0.01 0M12 9a3 3 0 1 0 0.01 0"],["מתנע","M12 3v8M7 6a8 8 0 1 0 10 0"],["מערכת קירור","M12 2v20M2 12h20M5 5l14 14M19 5L5 19"],["מפת מסלול","M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"],["מכל דלק","M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],["ארגז כלים","M3 9h18v11H3zM8 9V5h8v4M3 14h18"],["GPS","M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0.01 0"],["לוח מחוונים","M4 16a8 8 0 0 1 16 0M12 16l4-5"],["מנוע טורבו","M13 2L4 14h7l-1 8 9-12h-7z"]];
+const PCOL=["#22E5D4","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88","#FFC857","#22E5D4","#FF8C42","#FF2E88"];
+const HELP=["נשימה","עצירה של שנייה לפני תגובה","תכנון מראש","דיבור עם עצמי","טיפ מהמדריך","הפסקה קצרה","להתמקד במטרה שבחרתי"];
+const WHERE=["בכיתה","בבית","עם חברים"];
+const RATE=["","עוד לא","קצת","חצי־חצי","די טוב","בול!"];
+const RCOL=["","#FF4D5E","#FF8C42","#FFD23F","#9BE15D","#22C55E"];
+const STEPS=6;
+const WA_NUMBER=""; /* מספר הוואטסאפ של המנחה בפורמט בינלאומי, למשל 972501234567. ריק = הנער בוחר למי לשלוח */
+const fresh=()=>({step:0,name:"",fn:null,goals:[],own:"",rate:0,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
+let S=fresh();
+try{const d=JSON.parse(localStorage.getItem("enu-card")||"null");if(d&&typeof d==="object"&&Array.isArray(d.goals))S=Object.assign(fresh(),d)}catch(e){}
+const save=()=>{try{localStorage.setItem("enu-card",JSON.stringify(S))}catch(e){}};
+let G={parts:[],best:{},cards:0};
+try{const g=JSON.parse(localStorage.getItem("enu-garage")||"null");if(g&&Array.isArray(g.parts))G=Object.assign(G,g)}catch(e){}
+const saveG=()=>{try{localStorage.setItem("enu-garage",JSON.stringify(G))}catch(e){}};
+
+/* שליחה לגיליון: כתובת ה־Apps Script. במעבר לחשבון המרכז מחליפים רק את השורה הזו */
+const API="https://script.google.com/macros/s/AKfycbx2gySEWbnl5MZ9Ap8zIeZ9ZFzRx5aVqTZp3jY5yKpskqsMTs2Y8xykeUAeP88wXZezfw/exec";
+/* תור שליחה: כרטיסים שעוד לא הגיעו לגיליון (למשל כשאין אינטרנט) נשמרים ב־enu-queue */
+const loadQ=()=>{try{const q=JSON.parse(localStorage.getItem("enu-queue")||"[]");return Array.isArray(q)?q:[]}catch(e){return[]}};
+const saveQ=q=>{try{localStorage.setItem("enu-queue",JSON.stringify(q))}catch(e){}};
+const SYNC={sending:"שולחים את הכרטיס למנחה...",sent:"הכרטיס נשלח למנחה.",queued:"אין כרגע חיבור לאינטרנט. הכרטיס שמור בטלפון, ויישלח לבד בפעם הבאה שפותחים את הכרטיס עם אינטרנט.",failed:"לא הצלחנו לשלוח את הכרטיס למנחה. אפשר לשלוח אותו בוואטסאפ."};
+const newId=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12)};
+function setSync(id,st){if(!S.result||S.result.id!==id)return;S.result.sync=st;save();const el=document.getElementById("sync");if(el)el.textContent=SYNC[st]}
+async function post(body){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ac.signal});return await r.json()}
+ finally{clearTimeout(t)}}
+let flushing=false;
+async function flush(){
+ if(flushing||!API)return;flushing=true;
+ try{
+  for(const item of loadQ()){
+   let res;try{res=await post(item)}catch(e){break}          /* אין רשת: עוצרים ומנסים בפעם הבאה */
+   if(!res||(!res.ok&&res.error==="server"))break;            /* תקלה זמנית בגיליון: מנסים בפעם הבאה */
+   saveQ(loadQ().filter(x=>x.card.id!==item.card.id));
+   if(res.ok&&res.garage&&CODE&&item.code===CODE.code)setG(res.garage);   /* המוסך בגיליון הוא הקובע */
+   setSync(item.card.id,res.ok?"sent":"failed")}
+ }finally{flushing=false}
+ if(S.result&&S.result.sync==="sending"&&loadQ().some(x=>x.card.id===S.result.id))setSync(S.result.id,"queued")}
+
+/* קוד מוסך: כינוי + מספר סודי בן 4 ספרות. נשמר בטלפון רק ה־hash (SHA-256 של "כינוי|מספר") והכינוי */
+let CODE=null;
+try{const c=JSON.parse(localStorage.getItem("enu-code")||"null");if(c&&/^[0-9a-f]{64}$/.test(c.code))CODE=c}catch(e){}
+const saveCode=()=>{try{CODE?localStorage.setItem("enu-code",JSON.stringify(CODE)):localStorage.removeItem("enu-code")}catch(e){}};
+let LATER=false;try{LATER=localStorage.getItem("enu-later")==="1"}catch(e){}
+const setLater=()=>{LATER=true;try{localStorage.setItem("enu-later","1")}catch(e){}};
+const setG=g=>{G={parts:Array.isArray(g.parts)?g.parts.map(Number):[],best:g.best||{},cards:+g.cards||0};saveG()};
+const nick=s=>String(s||"").trim().replace(/\s+/g," ");
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("")}
+/* בפתיחה: מושכים את המוסך מהגיליון (למשל אם הנער מילא כרטיס בטלפון אחר) */
+async function pull(){
+ if(!CODE||loadQ().length)return;
+ try{const r=await post({action:"getGarage",code:CODE.code});if(r&&r.ok&&r.found){setG(r.garage);if(S.step===7)render()}}catch(e){}}
+let GF={nick:"",pin:"",msg:"",busy:false},FLASH="";
+const GMSG={name:"כותבים שם פרטי או כינוי.",pin:"המספר הסודי צריך להיות בדיוק 4 ספרות.",taken:"המספר הזה תפוס. בחרו מספר אחר.",
+ missing:"לא מצאנו מוסך כזה. בדקו את הכינוי והמספר.",net:"צריך אינטרנט בשביל זה. אפשר להמשיך בלי, ולנסות שוב אחר כך.",browser:"הדפדפן הזה לא תומך בקוד מוסך. נסו לפתוח את הכרטיס בכרום או בספארי."};
+async function garageCode(create){
+ const n=nick(GF.nick),p=GF.pin;
+ if(!n)return gmsg(GMSG.name);if(!/^\d{4}$/.test(p))return gmsg(GMSG.pin);
+ let code;try{code=await sha(n+"|"+p)}catch(e){return gmsg(GMSG.browser)}
+ GF.busy=true;render();
+ let r;try{r=await post(create?{action:"createGarage",code:code,name:n,parts:G.parts,best:G.best,cards:G.cards}:{action:"getGarage",code:code})}catch(e){r=null}
+ GF.busy=false;
+ if(!r||(!r.ok&&r.error==="server"))return gmsg(GMSG.net);
+ if(create&&!r.ok)return gmsg(r.error==="taken"?GMSG.taken:GMSG.net);
+ if(!create&&!r.found)return gmsg(GMSG.missing);
+ CODE={code:code,name:n};saveCode();setG(r.garage);S.name=n;
+ FLASH=create?"המוסך נפתח! מעכשיו הוא שמור אצל המנחה.":"המוסך חזר!";
+ GF={nick:"",pin:"",msg:"",busy:false};S.step=7;render();window.scrollTo(0,0)}
+function gmsg(t){GF.msg=t;GF.busy=false;render()}
+const icon=(i,c,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path d="${PARTS[i][1]}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function car(){
+ const seg=['<circle cx="96" cy="118" r="24"/>','<circle cx="300" cy="118" r="22"/>','<path d="M176 80 Q203 56 232 80 L226 82 Q203 64 182 82 Z"/>','<path d="M150 88 L252 88 L264 108 L140 108 Z"/>','<path d="M264 92 L362 99 L362 108 L264 108 Z"/>','<path d="M116 84 L150 86 L140 108 L104 108 Z"/>','<path d="M346 110 L388 110 L388 120 L340 120 Z"/>','<circle cx="205" cy="80" r="9"/>','<path d="M148 70 L176 62 L180 82 L150 86 Z"/>','<path d="M30 56 L84 56 L84 64 L38 64 Z M58 64 L64 64 L70 100 L62 100 Z"/>'];
+ const base='<path d="M38 64 L84 64 L104 84 L176 80 Q203 56 232 80 L264 92 L362 99 L388 110 L388 120 L330 122 Q300 92 272 122 L124 122 Q96 92 70 122 L44 122 L44 100 L62 100 Z" fill="#ffffff0d" stroke="#ffffff33" stroke-width="2"/>';
+ const lit=seg.map((p,i)=>G.parts.includes(i)?p.replace(/\/>$/,` fill="${PCOL[i]}" style="filter:drop-shadow(0 0 6px ${PCOL[i]})"/>`):p.replace(/\/>$/,` fill="#ffffff14" stroke="#ffffff30" stroke-width="1.5"/>`)).join("");
+ return `<svg class="car" viewBox="20 40 380 110" role="img" aria-label="המכונית שלי: ${G.parts.length} חלקים מתוך 10">${base}${lit}</svg>`}
+function garage(){
+ const n=G.parts.length;
+ return `<div class="panel garage"><div class="ghead"><b>המוסך שלי</b><span>${n} מתוך 10 חלקים</span></div>${car()}
+ ${n===10?`<p class="done">המכונית שלך מוכנה למרוץ!</p>`:""}
+ <div class="parts">${PARTS.map((p,i)=>{const on=G.parts.includes(i);return `<div class="part ${on?"on":""}" style="${on?`border-color:${PCOL[i]}`:""}">${icon(i,on?PCOL[i]:"#ffffff55",26)}<span><b>${p[0]}</b><small>${F[i][0]}${G.best[i]!=null?` · שיא ${G.best[i]}/5`:""}</small></span></div>`}).join("")}</div></div>`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const goalList=()=>S.fn==null?[]:S.goals.map(g=>g===-1?S.own.trim():F[S.fn][2][g]).filter(Boolean);
+const goalText=()=>goalList().join(" · ");
+const goalsHtml=()=>goalList().map(g=>`<div class="goal">${esc(g)}</div>`).join("");
+
+/* logo mark */
+{const xs=[30,190,350,510,670],d=67.6,f=135,P=[[0,240],[4,240]];
+ for(const k of[1,3])for(const y of[240-d-f,240-d,240+d,240+d+f])P.push([k,y]);
+ for(const y of[240-2*d,240,240+2*d])P.push([2,y]);
+ let h="";for(const a of P)for(const b of P){const ax=xs[a[0]],bx=xs[b[0]];if(ax>bx||(ax===bx&&a[1]>=b[1]))continue;
+  const dx=bx-ax,dy=Math.abs(a[1]-b[1]);if((dx===0&&Math.abs(dy-f)<1)||(dx===160&&Math.abs(dy-d)<1))h+=`<line x1="${ax}" y1="${a[1]}" x2="${bx}" y2="${b[1]}"/>`}
+ document.getElementById("mk").innerHTML=h}
+
+function lane(){if(S.step>=7){document.getElementById("lane").innerHTML="";return}document.getElementById("lane").innerHTML=Array.from({length:STEPS},(_,i)=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}
+
+function gauge(){
+ const cx=220,cy=210,R=160,W=34,start=150,sweep=240,n=5,gap=4,seg=(sweep-gap*(n-1))/n;
+ const col=RCOL.slice(1);
+ const pt=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+ let g="";
+ for(let i=0;i<n;i++){const a0=start+i*(seg+gap),a1=a0+seg,[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),on=S.rate>=i+1;
+  g+=`<path class="seg" data-r="${i+1}" d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" fill="none" stroke="${col[i]}" stroke-width="${W}" opacity="${S.rate&&!on?.3:1}"/>`;
+  const [lx,ly]=pt(R+44,(a0+a1)/2);g+=`<text x="${lx}" y="${ly+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#FFF6E9" font-family="Rubik,Arial">${i+1}</text>`}
+ const na=S.rate?start+(S.rate-.5)*(sweep/n):start-8,[tx,ty]=pt(R-50,na),[b1x,b1y]=pt(12,na+90),[b2x,b2y]=pt(12,na-90);
+ g+=`<path d="M${b1x} ${b1y} L${tx} ${ty} L${b2x} ${b2y} Z" fill="#FFF6E9"/><circle cx="${cx}" cy="${cy}" r="20" fill="#FF2E88"/><circle cx="${cx}" cy="${cy}" r="8" fill="#1B0A33"/>`;
+ return `<svg class="gauge" viewBox="-10 -20 460 350" role="img" aria-label="מד דירוג מ־1 עד 5">${g}</svg>`}
+
+const nav=(back,next,ok,label="המשך")=>`<div class="nav">${back!=null?`<button class="btn ghost" data-go="${back}">חזרה</button>`:"<span></span>"}<button class="btn" data-go="${next}" ${ok?"":"disabled"}>${label}</button></div>`;
+
+function waLink(helps){
+ const fn=F[S.fn],L=[
+  "כרטיס מטרה למקצה · מרכז ע.נ.ו",
+  "שם: "+(S.name.trim()||"—"),
+  "תאריך: "+new Date().toLocaleDateString("he-IL"),
+  "תפקוד: "+fn[0]+" ("+fn[1]+")",
+  (goalList().length>1?"מטרות: ":"מטרה: ")+goalList().join(" | "),
+  "כמה הצלחתי: "+S.rate+"/5 ("+RATE[S.rate]+")",
+  "מה עזר לי: "+helps,
+  "איפה זה יעזור לי: "+S.where.map(i=>WHERE[i]).join(", ")+(S.whereTxt.trim()?" · "+S.whereTxt.trim():""),
+  "המוסך שלי: "+G.parts.length+" מתוך 10 חלקים"+(S.result&&S.result.pb?" · שיא אישי חדש!":"")];
+ return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(L.join("\n"));
+}
+
+function render(){
+ lane();const fn=S.fn!=null?F[S.fn]:null;let h="";
+ if(S.step===0){
+  h=`<p class="eyebrow">לפני המקצה · שלב 1</p><h1>על מה אני מתאמן היום?</h1><p class="sub">בוחרים תפקוד אחד. אחד, לא יותר.</p>
+  <div class="panel"><div class="grid">${F.map((f,i)=>`<button class="tile" data-fn="${i}" aria-pressed="${S.fn===i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
+  <label for="nm">שם פרטי או כינוי</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="בלי שם משפחה" autocomplete="off"></div>
+  ${nav(null,1,S.fn!=null)}<button class="linkbtn" data-go="7">המוסך שלי · ${G.parts.length} מתוך 10 חלקים</button>`}
+ else if(S.step===7){
+  h=`<p class="eyebrow">המוסך</p><h1>המכונית שלי</h1>${FLASH?`<p class="done">${FLASH}</p>`:""}<p class="sub">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו.</p>
+  <p class="sub">${CODE?`המוסך של <b>${esc(CODE.name)}</b> שמור אצל המנחה.`:"המוסך שמור כרגע רק בטלפון הזה."}</p>
+  ${garage()}${nav(null,0,true,"חזרה לכרטיס")}
+  ${CODE?`<button class="linkbtn" id="gout">זה לא המוסך שלי</button>`:`<button class="linkbtn" data-go="8">לשמור את המוסך אצל המנחה</button>`}`;FLASH=""}
+ else if(S.step===8){
+  h=`<p class="eyebrow">לפני שמתחילים</p><h1>המוסך שלי</h1><p class="sub">על כל כרטיס שממלאים מקבלים חלק למכונית. המוסך נשמר אצל המנחה, כדי שהמכונית לא תלך לאיבוד גם כשמחליפים טלפון.</p>
+  <div class="panel"><div class="opts"><button class="btn" data-go="9">פותחים מוסך חדש</button><button class="btn ghost" data-go="10">כבר יש לי מוסך</button></div></div>
+  <button class="linkbtn" id="glater">אחר כך</button>`}
+ else if(S.step===9||S.step===10){
+  const make=S.step===9;
+  h=`<p class="eyebrow">${make?"מוסך חדש":"מחזירים מוסך"}</p><h1>${make?"פותחים מוסך":"כבר יש לי מוסך"}</h1>
+  <p class="sub">${make?"בוחרים כינוי ומספר סודי בן 4 ספרות. שמרו את המספר בראש: בעזרתו מחזירים את המוסך בכל טלפון.":"מקישים את אותו כינוי ואותו מספר סודי שבחרתם כשפתחתם את המוסך."}</p>
+  <div class="panel"><label for="gnick">שם פרטי או כינוי</label><input type="text" id="gnick" value="${esc(GF.nick)}" placeholder="בלי שם משפחה" autocomplete="off">
+  <label for="gpin">מספר סודי (4 ספרות)</label><input type="text" id="gpin" value="${esc(GF.pin)}" inputmode="numeric" maxlength="4" placeholder="4 ספרות" autocomplete="off">
+  <p class="toast" id="gmsg" aria-live="polite">${GF.busy?"רגע...":esc(GF.msg)}</p></div>
+  <div class="nav"><button class="btn ghost" data-go="8">חזרה</button><button class="btn" id="${make?"gcreate":"gfind"}" ${GF.busy?"disabled":""}>${make?"פותחים מוסך":"מחזירים את המוסך"}</button></div>`}
+ else if(S.step===1){
+  h=`<p class="eyebrow">לפני המקצה · שלב 2</p><h1>איך אדע שהצלחתי?</h1><p class="sub">${fn[0]} · ${fn[1]}. בוחרים עד שתי מטרות שאפשר לראות במסלול.</p><p class="count" aria-live="polite">נבחרו ${S.goals.length} מתוך 2</p>
+  <div class="panel"><div class="opts">${fn[2].map((g,i)=>`<button class="opt" data-goal="${i}" aria-pressed="${S.goals.includes(i)}">${g}</button>`).join("")}
+  <button class="opt" data-goal="-1" aria-pressed="${S.goals.includes(-1)}">מטרה משלי</button></div>
+  <div class="${S.goals.includes(-1)?"":"hidden"}"><label for="own">המטרה שלי</label><input type="text" id="own" value="${esc(S.own)}" placeholder="למשל: לא להוריד ידיים מההגה אחרי טעות"></div></div>
+  ${nav(0,2,goalList().length>0)}`}
+ else if(S.step===2){
+  h=`<div class="panel go"><p class="eyebrow">מוכן לזינוק</p><h1>בהצלחה במקצה${S.name?", "+esc(S.name):""}!</h1>
+  <p class="sub">התפקוד שלי היום: <b>${fn[0]}</b></p><div class="goals">${goalsHtml()}</div>
+  <p class="sub" style="margin-top:18px">אחרי המקצה חוזרים לכאן וממשיכים.</p></div>${nav(1,3,true,"סיימתי את המקצה")}`}
+ else if(S.step===3){
+  h=`<p class="eyebrow">אחרי המקצה · שלב 3</p><h1>כמה הצלחתי?</h1><p class="sub">${goalList().length>1?"המטרות היו":"המטרה הייתה"}: ${esc(goalText())}</p>
+  <div class="panel o">${gauge()}<p class="rate" style="color:${S.rate?RCOL[S.rate]:"var(--soft)"}">${S.rate?RATE[S.rate]:"לוחצים על המד"}</p></div>${nav(2,4,S.rate>0)}`}
+ else if(S.step===4){
+  h=`<p class="eyebrow">אחרי המקצה · שלב 4</p><h1>מה עזר לי?</h1><p class="sub">אפשר לבחור כמה.</p>
+  <div class="panel p"><div class="chips">${HELP.map((x,i)=>`<button class="chipb" data-help="${i}" aria-pressed="${S.help.includes(i)}">${x}</button>`).join("")}</div>
+  <label for="ho">משהו אחר שעזר</label><input type="text" id="ho" value="${esc(S.helpOwn)}" placeholder="לא חובה"></div>${nav(3,5,true)}`}
+ else if(S.step===5){
+  h=`<p class="eyebrow">אחרי המקצה · שלב 5</p><h1>איפה זה יעזור לי מחוץ לסימולטור?</h1><p class="sub">${fn[0]} עובד גם בחיים. איפה?</p>
+  <div class="panel"><div class="chips">${WHERE.map((x,i)=>`<button class="chipb" data-where="${i}" aria-pressed="${S.where.includes(i)}">${x}</button>`).join("")}</div>
+  <label for="wt">משפט אחד: מתי זה יכול לעזור לי?</label><input type="text" id="wt" value="${esc(S.whereTxt)}" placeholder="למשל: כשמישהו מעצבן אותי בהפסקה"></div>${nav(4,6,S.where.length>0,"סיום")}`}
+ else{
+  const helps=[...S.help.map(i=>HELP[i]),S.helpOwn.trim()].filter(Boolean).join(", ")||"—";
+  const R2=S.result||{};const pi=S.fn;
+  const rw=`<div class="panel reward" style="border-color:${PCOL[pi]}"><div class="big">${icon(pi,PCOL[pi],48)}</div>${R2.newPart?`<h2>קיבלת חלק חדש: ${PARTS[pi][0]}!</h2>`:`<h2>${PARTS[pi][0]} כבר במוסך שלך</h2><p>כדי להשיג חלק חדש, נסו בפעם הבאה להתאמן על תפקוד אחר.</p>`}
+  ${R2.first?`<p>פעם ראשונה ב${fn[0]}. מכאן מודדים שיפור.</p>`:R2.pb?`<p class="pb">שיא אישי חדש ב${fn[0]}! עלית מ־${R2.prev} ל־${S.rate}</p>`:S.rate===R2.prev?`<p>השתווית לשיא שלך ב${fn[0]}: ${R2.prev} מתוך 5</p>`:`<p>השיא שלך ב${fn[0]} הוא ${R2.prev} מתוך 5. בפעם הבאה אפשר לנסות לשבור אותו.</p>`}</div>`;
+  h=rw+`<p class="eyebrow" style="margin-top:18px">הכרטיס שלי</p><h1>סיכום המקצה${S.name?" של "+esc(S.name):""}</h1><p class="sub">${new Date().toLocaleDateString("he-IL")}</p>
+  <div class="panel summary"><dl>
+  <div><dt>התפקוד שהתאמנתי עליו</dt><dd>${fn[0]} · ${fn[1]}</dd></div>
+  <div><dt>${goalList().length>1?"המטרות":"המטרה"}</dt><dd>${goalList().map(esc).join("<br>")}</dd></div>
+  <div><dt>כמה הצלחתי</dt><dd>${S.rate} מתוך 5 · ${RATE[S.rate]}</dd></div>
+  <div><dt>מה עזר לי</dt><dd>${esc(helps)}</dd></div>
+  <div><dt>איפה זה יעזור לי</dt><dd>${S.where.map(i=>WHERE[i]).join(", ")}${S.whereTxt.trim()?" · "+esc(S.whereTxt.trim()):""}</dd></div>
+  </dl></div>
+  ${R2.sync?`<p class="toast" id="sync" aria-live="polite">${SYNC[R2.sync]}</p>`:""}
+  <a class="btn wa" href="${waLink(helps)}" target="_blank" rel="noopener">שליחת הכרטיס בוואטסאפ</a>
+  <p class="toast" id="toast" aria-live="polite"></p>
+  <div class="nav"><button class="btn ghost" id="copy">העתקת הסיכום</button><button class="btn ghost" id="again">כרטיס חדש</button></div>${garage()}`}
+ app.innerHTML=h;save();
+}
+
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button,[data-r]");if(!b)return;
+ if(b.dataset.fn!=null){const i=+b.dataset.fn;if(S.fn!==i){S.fn=i;S.goals=[]}render();return}
+ if(b.dataset.goal!=null){const g=+b.dataset.goal;if(S.goals.includes(g))S.goals=S.goals.filter(x=>x!==g);else if(S.goals.length<2)S.goals=[...S.goals,g];else{const c=app.querySelector(".count");if(c)c.textContent="אפשר לבחור עד 2. מורידים אחת כדי לבחור אחרת.";return}render();if(g===-1&&S.goals.includes(-1))document.getElementById("own").focus();return}
+ if(b.dataset.r){S.rate=+b.dataset.r;render();return}
+ if(b.dataset.help!=null){const i=+b.dataset.help;S.help=S.help.includes(i)?S.help.filter(x=>x!==i):[...S.help,i];render();return}
+ if(b.dataset.where!=null){const i=+b.dataset.where;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];render();return}
+ if(b.dataset.go!=null){const to=+b.dataset.go;
+  if(to===6&&S.step===5&&!S.result){const i=S.fn,prev=G.best[i];S.result={newPart:!G.parts.includes(i),first:prev==null,prev:prev,pb:prev!=null&&S.rate>prev};
+   if(!G.parts.includes(i))G.parts=[...G.parts,i];if(prev==null||S.rate>prev)G.best={...G.best,[i]:S.rate};G.cards=(G.cards||0)+1;saveG();
+   const ts=Date.now();S.result.id=newId();S.result.sync="sending";
+   saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
+    help:[...S.help.map(k=>HELP[k]),S.helpOwn.trim()].filter(Boolean).join(", "),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
+    newPart:S.result.newPart,pb:S.result.pb}}]);
+   S.step=to;render();window.scrollTo(0,0);flush();return}
+  if(to===9||to===10){GF.msg="";if(!GF.nick)GF.nick=S.name}
+  S.step=to;render();window.scrollTo(0,0);return}
+ if(b.id==="gcreate"||b.id==="gfind"){if(!GF.busy)garageCode(b.id==="gcreate");return}
+ if(b.id==="glater"){setLater();S.step=0;render();window.scrollTo(0,0);return}
+ if(b.id==="gout"){CODE=null;saveCode();setG({});S.name="";S.step=8;render();window.scrollTo(0,0);return}
+ if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
+ if(b.id==="copy"){const t=app.querySelector(".summary").innerText;const msg=document.getElementById("toast");
+  try{navigator.clipboard.writeText(t).then(()=>msg.textContent="הסיכום הועתק. אפשר להדביק ולשלוח.",()=>msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך.")}catch(err){msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך."}}
+});
+app.addEventListener("input",e=>{
+ const id=e.target.id,v=e.target.value;
+ if(id==="gnick"){GF.nick=v;return}
+ if(id==="gpin"){GF.pin=v.replace(/\D/g,"").slice(0,4);if(e.target.value!==GF.pin)e.target.value=GF.pin;return}
+ if(id==="nm")S.name=v;else if(id==="own")S.own=v;else if(id==="ho")S.helpOwn=v;else if(id==="wt")S.whereTxt=v;
+ save();
+ const next=app.querySelector(".nav .btn:not(.ghost)");
+ if(next&&S.step===1)next.disabled=goalList().length===0;
+});
+if(CODE&&!S.name)S.name=CODE.name;
+if(S.step>=8&&S.step<=10){GF.nick=S.name}               /* חזרה למסך קוד מוסך אחרי רענון */
+if(!CODE&&!LATER&&S.step===0)S.step=8;                   /* פתיחה ראשונה: מסך המוסך */
+render();
+flush().then(pull);                        /* שולחים כרטיסים שחיכו בתור, ואז מעדכנים את המוסך מהגיליון */
+window.addEventListener("online",flush);   /* וגם ברגע שהאינטרנט חוזר */
+}
+</script>
+</body>
+</html>
