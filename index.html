@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>כרטיס מטרה למקצה</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Varela+Round&display=swap">
 <style>
@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:#D2456E}
 body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;background:linear-gradient(180deg,#1B0A33 0%,#3A1366 60%,#8E2A7B 88%,#D2456E 100%);overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) calc(110px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .logo{display:flex;flex-direction:column;align-items:center;font-family:'Varela Round',Arial,sans-serif;line-height:1.15;text-align:center}
 .logo svg{width:56px;height:38px}.logo b{font-weight:400;font-size:17px}.logo small{font-size:11px;opacity:.9}
@@ -55,7 +55,6 @@ input::placeholder{color:#cdb8e0aa}
 .tq{font-weight:800;font-size:20px;margin:0}.th{color:var(--soft);font-size:15px;margin:2px 0 12px}
 .turbo .chips{justify-content:center}.turbo .chipb{min-width:56px;text-align:center}
 .summary dl{margin:0;display:grid;gap:12px}.summary dt{color:var(--teal);font-weight:700;font-size:15px}.summary dd{margin:0;font-size:18px}
-.btn.wa{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:20px;background:#25D366;color:#0B2E1A;box-shadow:0 0 22px #25D36655}
 .garage{margin-top:14px}.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.ghead b{font-size:20px}.ghead span{color:var(--gold);font-weight:700}
 .car{display:block;width:100%;max-width:520px;margin:4px auto 10px}
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -65,6 +64,13 @@ input::placeholder{color:#cdb8e0aa}
 .reward h2{margin:4px 0;font-size:24px}.reward p{margin:4px 0;color:var(--soft)}.pb{color:var(--gold);font-weight:800}.done{text-align:center;font-weight:900;color:var(--gold);font-size:20px;margin:4px 0 12px}
 .linkbtn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:16px;color:var(--teal);font-weight:700;text-decoration:underline;min-height:44px;line-height:44px}
 .toast{color:var(--teal);font-weight:600;min-height:24px;margin-top:8px}
+.nav.one{justify-content:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:#170630f0;border-top:2px solid #ffffff22;padding:6px max(4vw,12px) calc(6px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tabs .in{display:flex;gap:8px;width:100%;max-width:760px}
+.tab{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:14px;color:var(--soft);font-weight:700;font-size:15px}
+.tab svg{width:26px;height:26px}
+.tab[aria-current=page]{color:var(--gold);background:#ffffff12;box-shadow:inset 0 -3px 0 var(--gold)}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .hidden{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -80,6 +86,10 @@ input::placeholder{color:#cdb8e0aa}
 </header>
 <main id="app"></main>
 </div>
+<nav class="tabs" id="tabs" aria-label="לשוניות"><div class="in">
+  <button class="tab" data-tab="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>כרטיס</span></button>
+  <button class="tab" data-tab="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-4l2.5-5h13l2.5 5v4zM3 13h18M6.5 17v2.5M17.5 17v2.5M7 15h.01M17 15h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>מוסך</span></button>
+</div></nav>
 
 <script>
 {
@@ -107,8 +117,8 @@ const TURBO_I=9;                            /* מספר החלק "מנוע טו�
 const turboOn=t=>t===0||t===1;              /* "כן" ו"קצת" נחשבים הפעלת טורבו */
 const turboTimes=n=>n>1?`הטורבו הופעל ${n} פעמים`:n===1?"הטורבו הופעל פעם אחת":"הטורבו עוד לא הופעל";
 const STEPS=6;
-const WA_NUMBER=""; /* מספר הוואטסאפ של המנחה בפורמט בינלאומי, למשל 972501234567. ריק = הנער בוחר למי לשלוח */
-const fresh=()=>({step:0,name:"",fn:null,goals:[],own:"",rate:0,turbo:null,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
+/* step: 0–6 הכרטיס, 7 המוסך, 8–10 קוד מוסך. cs: באיזה שלב של הכרטיס הנער היה כשעבר ללשונית המוסך */
+const fresh=()=>({step:0,cs:0,name:"",fn:null,goals:[],own:"",rate:0,turbo:null,help:[],helpOwn:"",where:[],whereTxt:"",result:null});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem("enu-card")||"null");if(d&&typeof d==="object"&&Array.isArray(d.goals))S=Object.assign(fresh(),d)}catch(e){}
 if(S.fn===TURBO_I&&S.step<=5){S.fn=null;S.goals=[];S.step=0}   /* כרטיס ישן באמצע על "גיוס מאמץ": חוזרים לבחירת תפקוד */
@@ -122,7 +132,7 @@ const API="https://script.google.com/macros/s/AKfycbx2gySEWbnl5MZ9Ap8zIeZ9ZFzRx5
 /* תור שליחה: כרטיסים שעוד לא הגיעו לגיליון (למשל כשאין אינטרנט) נשמרים ב־enu-queue */
 const loadQ=()=>{try{const q=JSON.parse(localStorage.getItem("enu-queue")||"[]");return Array.isArray(q)?q:[]}catch(e){return[]}};
 const saveQ=q=>{try{localStorage.setItem("enu-queue",JSON.stringify(q))}catch(e){}};
-const SYNC={sending:"שולחים את הכרטיס למנחה...",sent:"הכרטיס נשלח למנחה.",queued:"אין כרגע חיבור לאינטרנט. הכרטיס שמור בטלפון, ויישלח לבד בפעם הבאה שפותחים את הכרטיס עם אינטרנט.",failed:"לא הצלחנו לשלוח את הכרטיס למנחה. אפשר לשלוח אותו בוואטסאפ."};
+const SYNC={sending:"שולחים את הכרטיס למנחה...",sent:"הכרטיס נשלח למנחה.",queued:"אין כרגע חיבור לאינטרנט. הכרטיס שמור בטלפון, ויישלח לבד בפעם הבאה שפותחים את הכרטיס עם אינטרנט.",failed:"לא הצלחנו לשלוח את הכרטיס למנחה. אפשר להראות לו את הסיכום."};
 const newId=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12)};
 function setSync(id,st){if(!S.result||S.result.id!==id)return;S.result.sync=st;save();const el=document.getElementById("sync");if(el)el.textContent=SYNC[st]}
 async function post(body){
@@ -218,28 +228,13 @@ function gauge(){
 
 const nav=(back,next,ok,label="המשך")=>`<div class="nav">${back!=null?`<button class="btn ghost" data-go="${back}">חזרה</button>`:"<span></span>"}<button class="btn" data-go="${next}" ${ok?"":"disabled"}>${label}</button></div>`;
 
-function waLink(helps){
- const fn=F[S.fn],L=[
-  "כרטיס מטרה למקצה · מרכז ע.נ.ו",
-  "שם: "+(S.name.trim()||"—"),
-  "תאריך: "+new Date().toLocaleDateString("he-IL"),
-  "תפקוד: "+fn[0]+" ("+fn[1]+")",
-  (goalList().length>1?"מטרות: ":"מטרה: ")+goalList().join(" | "),
-  "כמה הצלחתי: "+S.rate+"/5 ("+RATE[S.rate]+")",
-  "הפעלתי טורבו: "+(TURBO[S.turbo]||"—"),
-  "מה עזר לי: "+helps,
-  "איפה זה יעזור לי: "+S.where.map(i=>WHERE[i]).join(", ")+(S.whereTxt.trim()?" · "+S.whereTxt.trim():""),
-  "המוסך שלי: "+G.parts.length+" מתוך 10 חלקים"+(S.result&&S.result.pb?" · שיא אישי חדש!":"")];
- return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(L.join("\n"));
-}
-
 function render(){
  lane();const fn=S.fn!=null?F[S.fn]:null;let h="";
  if(S.step===0){
   h=`<p class="eyebrow">לפני המקצה · שלב 1</p><h1>על מה אני מתאמן היום?</h1><p class="sub">בוחרים תפקוד אחד. אחד, לא יותר.</p>
   <div class="panel"><div class="grid">${F.slice(0,TURBO_I).map((f,i)=>`<button class="tile" data-fn="${i}" aria-pressed="${S.fn===i}"><b>${f[0]}</b><span>${f[1]}</span></button>`).join("")}</div>
   <label for="nm">שם פרטי או כינוי</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="בלי שם משפחה" autocomplete="off"></div>
-  ${nav(null,1,S.fn!=null)}<button class="linkbtn" data-go="7">המוסך שלי · ${G.parts.length} מתוך 10 חלקים</button>`}
+  ${nav(null,1,S.fn!=null)}`}
  else if(S.step===7){
   h=`<p class="eyebrow">המוסך</p><h1>המכונית שלי</h1>${FLASH?`<p class="done">${FLASH}</p>`:""}<p class="sub">על כל כרטיס שממלאים עד הסוף מקבלים את החלק של התפקוד שהתאמנתם עליו. את מנוע הטורבו מקבלים כשמפעילים טורבו במקצה.</p>
   <p class="sub">${CODE?`המוסך של <b>${esc(CODE.name)}</b> שמור אצל המנחה.`:"המוסך שמור כרגע רק בטלפון הזה."}</p>
@@ -297,11 +292,18 @@ function render(){
   <div><dt>איפה זה יעזור לי</dt><dd>${S.where.map(i=>WHERE[i]).join(", ")}${S.whereTxt.trim()?" · "+esc(S.whereTxt.trim()):""}</dd></div>
   </dl></div>
   ${R2.sync?`<p class="toast" id="sync" aria-live="polite">${SYNC[R2.sync]}</p>`:""}
-  <a class="btn wa" href="${waLink(helps)}" target="_blank" rel="noopener">שליחת הכרטיס בוואטסאפ</a>
-  <p class="toast" id="toast" aria-live="polite"></p>
-  <div class="nav"><button class="btn ghost" id="copy">העתקת הסיכום</button><button class="btn ghost" id="again">כרטיס חדש</button></div>${garage()}`}
+  <div class="nav one"><button class="btn" id="again">כרטיס חדש</button></div>${garage()}`}
  app.innerHTML=h;save();
+ const onCard=S.step<=6;
+ for(const t of document.querySelectorAll(".tab")){const on=(t.dataset.tab==="card")===onCard;if(on)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")}
 }
+
+/* לשוניות: עוברים בין הכרטיס למוסך. הכרטיס נשאר באותו שלב שבו עזבו אותו */
+function goTab(t){
+ if(t==="card"){if(S.step>6)S.step=S.cs||0}
+ else{if(S.step<=6)S.cs=S.step;S.step=7}
+ render();window.scrollTo(0,0)}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)goTab(b.dataset.tab)});
 
 app.addEventListener("click",e=>{
  const b=e.target.closest("button,[data-r]");if(!b)return;
@@ -312,6 +314,7 @@ app.addEventListener("click",e=>{
  if(b.dataset.help!=null){const i=+b.dataset.help;S.help=S.help.includes(i)?S.help.filter(x=>x!==i):[...S.help,i];render();return}
  if(b.dataset.where!=null){const i=+b.dataset.where;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];render();return}
  if(b.dataset.go!=null){const to=+b.dataset.go;
+  if(to===0&&S.step>=7){goTab("card");return}               /* "חזרה לכרטיס" מהמוסך: לאותו שלב שבו עזבו */
   if(to===6&&S.step===5&&!S.result){const i=S.fn,prev=G.best[i],tOn=turboOn(S.turbo);
    S.result={newPart:!G.parts.includes(i),first:prev==null,prev:prev,pb:prev!=null&&S.rate>prev,turbo:tOn,newTurbo:tOn&&!G.parts.includes(TURBO_I)};
    if(!G.parts.includes(i))G.parts=[...G.parts,i];if(prev==null||S.rate>prev)G.best={...G.best,[i]:S.rate};G.cards=(G.cards||0)+1;
@@ -324,11 +327,9 @@ app.addEventListener("click",e=>{
   if(to===9||to===10){GF.msg="";if(!GF.nick)GF.nick=S.name}
   S.step=to;render();window.scrollTo(0,0);return}
  if(b.id==="gcreate"||b.id==="gfind"){if(!GF.busy)garageCode(b.id==="gcreate");return}
- if(b.id==="glater"){setLater();S.step=0;render();window.scrollTo(0,0);return}
+ if(b.id==="glater"){setLater();goTab("card");return}
  if(b.id==="gout"){CODE=null;saveCode();setG({},true);S.name="";S.step=8;render();window.scrollTo(0,0);return}
  if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
- if(b.id==="copy"){const t=app.querySelector(".summary").innerText;const msg=document.getElementById("toast");
-  try{navigator.clipboard.writeText(t).then(()=>msg.textContent="הסיכום הועתק. אפשר להדביק ולשלוח.",()=>msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך.")}catch(err){msg.textContent="לא הצלחתי להעתיק. אפשר לצלם את המסך."}}
 });
 app.addEventListener("input",e=>{
  const id=e.target.id,v=e.target.value;
