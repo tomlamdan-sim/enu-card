@@ -252,6 +252,10 @@ input::placeholder{color:#cdb8e0aa}
 .bmap .tile .bmi{display:flex;align-items:center;gap:8px;color:var(--ink)}
 .bmap .tile .ex{color:var(--soft);font-size:15px;margin-top:4px}
 .hidden{display:none}
+.agrp{margin-bottom:16px}.agrp h2{margin:0 0 4px;font-size:22px}
+.atag{display:inline-block;background:var(--gold);color:var(--bg);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;vertical-align:2px}
+.alink{direction:ltr;text-align:left;background:var(--chip);border-radius:12px;padding:12px 14px;margin:0;word-break:break-all;font-size:15px}
+a.btn{box-sizing:border-box;text-align:center;text-decoration:none;line-height:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -348,6 +352,13 @@ const saveG=()=>{try{localStorage.setItem("enu-garage",JSON.stringify(G))}catch(
 
 /* שליחה לגיליון: כתובת ה־Apps Script. במעבר לחשבון המרכז מחליפים רק את השורה הזו */
 const API="https://script.google.com/macros/s/AKfycbx2gySEWbnl5MZ9Ap8zIeZ9ZFzRx5aVqTZp3jY5yKpskqsMTs2Y8xykeUAeP88wXZezfw/exec";
+/* קבוצה: נער שנכנס מהקישור של הקבוצה (?g=קוד) — האתר זוכר את הקבוצה ב־enu-group, והתדריך של היום הוא של הקבוצה.
+   מסך המנחה: ?admin */
+const URLQ=new URLSearchParams(location.search),okGroup=g=>typeof g==="string"&&/^[a-z][a-z0-9]{5}$/.test(g);
+let GROUP=null;try{GROUP=localStorage.getItem("enu-group")}catch(e){}
+if(okGroup(URLQ.get("g"))){GROUP=URLQ.get("g");try{localStorage.setItem("enu-group",GROUP)}catch(e){}}
+if(!okGroup(GROUP))GROUP=null;
+const ADMIN=URLQ.has("admin");
 /* תור שליחה: כרטיסים שעוד לא הגיעו לגיליון (למשל כשאין אינטרנט) נשמרים ב־enu-queue */
 const loadQ=()=>{try{const q=JSON.parse(localStorage.getItem("enu-queue")||"[]");return Array.isArray(q)?q:[]}catch(e){return[]}};
 const saveQ=q=>{try{localStorage.setItem("enu-queue",JSON.stringify(q))}catch(e){}};
@@ -740,7 +751,7 @@ const MARK=(()=>{const xs=[30,190,350,510,670],d=67.6,f=135,P=[[0,240],[4,240]];
 document.getElementById("mk").innerHTML=MARK;
 
 function lane(){
- if(S.step===12){const n=B.sel?B.sel.length*bSteps():0,p=B.sel?B.fi*bSteps()+B.step:0;document.getElementById("lane").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<p?"on":""}"></i>`).join("");return}
+ if(S.step===12){const L=B.sel?B.sel.map((_,i)=>bSteps(i)):[],n=L.reduce((a,x)=>a+x,0),p=B.sel?L.slice(0,B.fi).reduce((a,x)=>a+x,0)+B.step:0;document.getElementById("lane").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<p?"on":""}"></i>`).join("");return}
  if(S.step===11){const d=PR.draft,on=d&&d.step&&!PR.view;document.getElementById("lane").innerHTML=on?Array.from({length:8},(_,i)=>`<i class="${i<d.step?"on":""}"></i>`).join(""):"";return}
  if(S.step>=7){document.getElementById("lane").innerHTML="";return}document.getElementById("lane").innerHTML=Array.from({length:STEPS},(_,i)=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}
 
@@ -966,7 +977,7 @@ try{const b=JSON.parse(localStorage.getItem("enu-brief")||"null");
  if(b&&typeof b==="object"){if(b.d===todayStr()){B=Object.assign(bFresh(),b);if(!okSel(B.sel))B.sel=null}else if(b.tips&&typeof b.tips==="object")B.tips=b.tips}}catch(e){}
 const bSave=()=>{try{localStorage.setItem("enu-brief",JSON.stringify(B))}catch(e){}};
 const bA=k=>B.a[k]||(B.a[k]={bad:[],good:[],idea:"",open:false,tip:null,seen:[],cur:null});
-const bSteps=()=>B.sel&&B.sel[0]==="open"?4:5;
+const bSteps=(i=B.fi)=>B.sel&&B.sel[i]==="open"?4:5;   /* מפגש פתיחה: 4 מסכים. תפקוד: 5. אפשר גם פתיחה ותפקוד יחד */
 const briefTip=k=>{const t=B.tips[k];return t&&t.d===todayStr()?t.t:""};
 /* הטיפ מהתדריך של היום לתפקוד שבכרטיס (ואם התדריך היה על הטורבו, הטיפ של הטורבו) */
 const cardTip=()=>(S.fn!=null&&briefTip(S.fn))||briefTip(9);
@@ -974,12 +985,12 @@ const helpList=()=>[S.helpTip?cardTip():"",...S.help.map(i=>HELP[i]),S.helpOwn.t
 const eb=k=>`תדריך · ${k===9?"הטורבו":F[k][0]}${B.sel.length>1?` · ${B.fi+1} מתוך ${B.sel.length}`:""}`;
 const bnav=ok=>`<div class="nav">${B.fi===0&&B.step===1?"<span></span>":`<button class="btn ghost" data-bs="-1">חזרה</button>`}<button class="btn" data-bs="1" ${ok?"":"disabled"}>המשך</button></div>`;
 const bOther=`<button class="linkbtn" data-bsel="">לבחור תדריך אחר</button>`;
-const todayName=t=>t[0]==="open"?"מפגש פתיחה":t.map(x=>x===9?"הטורבו":F[x][0]).join(" ו");
+const todayName=t=>t.map(x=>x==="open"?"מפגש פתיחה":x===9?"הטורבו":F[x][0]).join(" ו");
 
-/* התדריך של היום מהגיליון (התא בלשונית "היום"). המנחה קובע: כשהתא משתנה, התדריך מתחלף פעם אחת,
-   ואם הנער רק פתח את האתר (כרטיס ריק), הוא מגיע ישר לתדריך */
+/* התדריך של היום מהגיליון: של הקבוצה (ממסך המנחה), ואם אין קבוצה, מהתא בלשונית "היום".
+   כשהתדריך של היום משתנה, הוא מתחלף פעם אחת, ואם הנער רק פתח את האתר (כרטיס ריק), הוא מגיע ישר לתדריך */
 async function pullToday(){
- let r;try{r=await post({action:"today"})}catch(e){return}
+ let r;try{r=await post(GROUP?{action:"today",g:GROUP}:{action:"today"})}catch(e){return}
  if(!r||!r.ok||B.d!==todayStr())return;
  const t=okSel(r.today)?r.today:null,key=JSON.stringify(t);
  B.today=t;
@@ -1087,6 +1098,7 @@ function o4(){
  <p class="sub">איך עובד המנהל של המוח שלי? ממפים את תשעת התפקודים, כדי שבסוף התהליך נוכל לראות מה השתנה.</p>
  ${PR.start?`<div class="panel"><p style="margin:0">כבר מילאת מיפוי התחלה ב־${esc(PR.start.date)}.</p></div><button class="btn wide" data-bprof="1">לפרופיל שלי</button>`
   :`<button class="btn wide" data-bprof="1">למיפוי ההתחלה</button>`}
+ ${B.fi<B.sel.length-1?`<button class="btn wide ghost" data-bs="1">לתדריך הבא: ${todayName([B.sel[B.fi+1]])}</button>`:""}
  <div class="nav"><button class="btn ghost" data-bs="-1">חזרה</button><span></span></div>${bOther}`}
 
 function briefHtml(){
@@ -1161,7 +1173,104 @@ function pfClick(b){
  if(ds.pstr!=null){d.str=+ds.pstr;d.auto=false;pfSave();render();return}
  if(ds.pgoal!=null){d.goal=+ds.pgoal;d.auto=false;pfSave();render();return}}
 
+/* =================== מסך המנחה (?admin) ===================
+   רשימת הקבוצות, מה כל קבוצה עשתה ומה היום. ביום מפגש הקבוצה מקבלת לבד את המפגש הבא בתוכנית.
+   המנחה נכנס רק כדי להחליף את התפקוד של היום, או כדי לפתוח קבוצה ולשלוח את הקישור שלה.
+   קוד המנחה נשמר בטלפון של המנחה (enu-admin), ונבדק בגיליון בכל פעולה */
+const DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+let A={pin:"",view:"login",groups:null,cur:null,pick:[],form:{name:"",days:[],sessions:"8"},msg:"",busy:false,copied:false};
+try{A.pin=localStorage.getItem("enu-admin")||""}catch(e){}
+const aName=f=>(f||[]).map(x=>x==="open"?"פתיחה":F[x][0]).join(" + ");
+const aGroup=()=>(A.groups||[]).find(g=>g.code===A.cur);
+const aLink=code=>location.origin+location.pathname+"?g="+code;
+const AERR={"bad-pin":"הקוד לא נכון.","no-pin":"עוד אין קוד מנחה. בגיליון, בלשונית \"הגדרות\", כותבים קוד סודי (לפחות 6 תווים) בתא הצהוב B1.",
+ locked:"היו יותר מדי ניסיונות עם קוד לא נכון. נסו שוב בעוד 10 דקות.","unknown-action":"הקוד בגיליון עוד לא עודכן לגרסה עם מסך המנחה.",
+ net:"אין חיבור לגיליון. בודקים את האינטרנט ומנסים שוב.","bad-name":"כותבים שם לקבוצה.","bad-days":"בוחרים לפחות יום מפגש אחד.",missing:"הקבוצה לא נמצאה. מרעננים את הרשימה."};
+async function aCall(body){
+ A.busy=true;A.msg="";render();
+ let r;try{r=await post(Object.assign({action:"admin",pin:A.pin},body))}catch(e){r=null}
+ A.busy=false;
+ if(!r){A.msg=AERR.net;render();return null}
+ if(!r.ok){
+  if(r.error==="bad-pin"||r.error==="no-pin"||r.error==="locked"){A.pin="";try{localStorage.removeItem("enu-admin")}catch(e){}A.view="login"}
+  A.msg=AERR[r.error]||AERR.net;render();return null}
+ return r}
+async function aLoad(){const r=await aCall({op:"list"});if(r){A.groups=r.groups;if(A.view==="login")A.view="list";try{localStorage.setItem("enu-admin",A.pin)}catch(e){}}render()}
+function aPut(g){const L=A.groups||[],i=L.findIndex(x=>x.code===g.code);if(i===-1)L.push(g);else L[i]=g;A.groups=L}
+const aMsg=()=>`<p class="toast" aria-live="polite">${A.busy?"רגע...":esc(A.msg)}</p>`;
+
+function aGroupHtml(g){
+ const t=g.today,tag=t?{plan:"לפי התוכנית",over:"שינית להיום",held:"המפגש כבר התחיל"}[t.kind]:"";
+ const now=t?`<p style="margin:8px 0 0">היום: <b>${esc(aName(t.f))}</b> <span class="atag">${tag}</span></p>`
+  :g.next?`<p style="margin:8px 0 0">המפגש הבא${g.nextDay!=null?` (יום ${DAYS[g.nextDay]})`:""}: <b>${esc(aName(g.next))}</b></p>`
+  :`<p class="note">התוכנית הסתיימה. אפשר לבחור תפקוד לכל מפגש.</p>`;
+ return `<div class="panel agrp"><h2>${esc(g.name)}</h2>
+ <p class="note" style="margin:0">ימי מפגש: ${g.days.map(d=>DAYS[d]).join(", ")} · מפגש ${Math.min(g.num,g.sessions)} מתוך ${g.sessions}</p>
+ <p class="note">${g.held.length?"עשינו: "+esc(g.held.map(h=>aName(h.f)).join(", ")):"עוד לא היו מפגשים."}</p>${now}
+ <div class="nav"><button class="btn" data-apick="${g.code}">${t?"להחליף":"מפגש היום"}</button><button class="btn ghost" data-alink="${g.code}">הקישור</button></div></div>`}
+
+function aHtml(){
+ const head=`<p class="eyebrow">מסך המנחה</p>`;
+ if(A.view==="login")return `${head}<h1>כניסה למסך המנחה</h1><p class="sub">מקישים את קוד המנחה. הקוד נשמר בטלפון הזה, כך שצריך להקיש אותו רק פעם אחת.</p>
+  <div class="panel"><label for="apin" style="margin-top:0">קוד מנחה</label><input type="password" id="apin" value="${esc(A.pin)}" autocomplete="off">${aMsg()}</div>
+  <div class="nav one"><button class="btn" id="alogin" ${A.busy?"disabled":""}>כניסה</button></div>`;
+ if(A.view==="new"){const f=A.form;
+  return `${head}<h1>קבוצה חדשה</h1><div class="panel">
+  <label for="anm" style="margin-top:0">שם הקבוצה</label><input type="text" id="anm" value="${esc(f.name)}" placeholder="למשל: שני 16:00" autocomplete="off">
+  <label>ימי מפגש</label><div class="chips">${DAYS.map((d,i)=>`<button class="chipb" data-aday="${i}" aria-pressed="${f.days.includes(i)}">${d}</button>`).join("")}</div>
+  <label for="ases">מספר מפגשים</label><input type="text" id="ases" value="${esc(f.sessions)}" inputmode="numeric" maxlength="2" autocomplete="off">
+  <p class="note">התוכנית מתחילה בסדר המוצע. אפשר לשנות כל מפגש ממסך המנחה, ביום המפגש.</p>${aMsg()}</div>
+  <div class="nav"><button class="btn ghost" data-aview="list">חזרה</button><button class="btn" id="acreate" ${A.busy?"disabled":""}>פותחים קבוצה</button></div>`}
+ const g=aGroup();
+ if(A.view==="link"&&g){const url=aLink(g.code),wa="https://wa.me/?text="+encodeURIComponent(`הקישור לכרטיס של קבוצת ${g.name}: ${url}`);
+  return `${head}<h1>${esc(g.name)}</h1><p class="sub">שולחים את הקישור לקבוצת הוואטסאפ של הקבוצה. נער שנכנס ממנו פעם אחת, האתר זוכר את הקבוצה שלו.</p>
+  <div class="panel"><p class="alink">${esc(url)}</p>
+  <button class="btn wide" id="acopy">${A.copied?"הקישור הועתק":"להעתיק את הקישור"}</button>
+  <a class="btn wide ghost" href="${wa}" target="_blank" rel="noopener">לשלוח בוואטסאפ</a></div>
+  <button class="linkbtn" data-aview="list">לרשימת הקבוצות</button>`}
+ if(A.view==="pick"&&g){const t=g.today,pl=t&&t.kind==="plan"?t.f:g.next,same=JSON.stringify(A.pick)===JSON.stringify(pl);
+  const opts=["open",0,1,2,3,4,5,6,7,8,9];
+  return `${head}<h1>${esc(g.name)} · היום</h1><p class="sub">בוחרים תפקוד אחד או שניים למפגש של היום.</p>
+  <div class="panel"><div class="grid">${opts.map(x=>`<button class="tile" data-af="${x}" aria-pressed="${A.pick.includes(x)}"${x==="open"||x===9?' style="grid-column:1/-1"':""}><b>${x==="open"?"פתיחה":F[x][0]}</b><span>${x==="open"?"המנהל של המוח ומפת התפקודים":F[x][1]}</span></button>`).join("")}</div>
+  ${pl&&A.pick.length&&!same?`<p class="note">${esc(aName(pl))} יחכה למפגש הבא.</p>`:""}${aMsg()}</div>
+  <div class="nav"><button class="btn ghost" data-aview="list">חזרה</button><button class="btn" id="asave" ${A.pick.length&&!A.busy?"":"disabled"}>שומרים להיום</button></div>
+  ${t&&t.kind==="over"?`<button class="linkbtn" id="aplan">לחזור לתוכנית</button>`:""}`}
+ const L=A.groups||[];
+ return `${head}<h1>הקבוצות שלי</h1><p class="sub">${new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"})}</p>
+ ${A.groups==null?aMsg():L.length?L.map(aGroupHtml).join(""):`<div class="panel"><p style="margin:0">עוד אין קבוצות. פותחים את הראשונה.</p></div>`}
+ ${A.groups&&A.msg?aMsg():""}
+ <button class="btn wide" data-aview="new">קבוצה חדשה</button>
+ <button class="linkbtn" id="aload">רענון</button><button class="linkbtn" id="aout" style="margin-top:0">יציאה</button>`}
+
+function aClick(b){
+ const ds=b.dataset;
+ if(b.id==="alogin"){const i=$("apin");A.pin=i?i.value.trim():"";if(!A.pin){A.msg="מקישים את קוד המנחה.";render();return}aLoad();return}
+ if(b.id==="aload"){aLoad();return}
+ if(b.id==="aout"){A={...A,pin:"",view:"login",groups:null,msg:""};try{localStorage.removeItem("enu-admin")}catch(e){}render();return}
+ if(ds.aview){A.view=ds.aview;A.msg="";A.copied=false;if(ds.aview==="new")A.form={name:"",days:[],sessions:"8"};render();window.scrollTo(0,0);return}
+ if(ds.apick){A.cur=ds.apick;const g=aGroup();A.pick=g&&g.today?g.today.f.slice():[];A.view="pick";A.msg="";render();window.scrollTo(0,0);return}
+ if(ds.alink){A.cur=ds.alink;A.view="link";A.copied=false;render();window.scrollTo(0,0);return}
+ if(ds.af!=null){const v=ds.af==="open"?"open":+ds.af;
+  if(A.pick.includes(v))A.pick=A.pick.filter(x=>x!==v);else if(A.pick.length<2)A.pick=[...A.pick,v];else{A.msg="אפשר לבחור עד שניים. מורידים אחד כדי לבחור אחר.";render();return}
+  A.msg="";render();return}
+ if(ds.aday!=null){const d=+ds.aday,f=A.form;f.days=f.days.includes(d)?f.days.filter(x=>x!==d):[...f.days,d].sort();render();return}
+ if(b.id==="asave"||b.id==="aplan"){aCall({op:"today",code:A.cur,f:b.id==="aplan"?null:A.pick}).then(r=>{if(r){aPut(r.group);A.view="list"}render();window.scrollTo(0,0)});return}
+ if(b.id==="acreate"){const f=A.form;
+  if(!f.name.trim()){A.msg=AERR["bad-name"];render();return}if(!f.days.length){A.msg=AERR["bad-days"];render();return}
+  aCall({op:"save",group:{name:f.name.trim(),days:f.days,sessions:+f.sessions||8}}).then(r=>{if(r){aPut(r.group);A.cur=r.group.code;A.view="link";A.copied=false}render();window.scrollTo(0,0)});return}
+ if(b.id==="acopy"){const g=aGroup();if(!g)return;
+  const done=()=>{A.copied=true;render()};
+  if(navigator.clipboard)navigator.clipboard.writeText(aLink(g.code)).then(done,()=>{});else done();return}}
+
+function aInput(e){
+ const id=e.target.id,v=e.target.value;
+ if(A.msg&&/^a(pin|nm|ses)$/.test(id)){A.msg="";const m=app.querySelector(".toast");if(m)m.textContent=""}
+ if(id==="apin")A.pin=v;
+ if(id==="anm")A.form.name=v;
+ if(id==="ases"){A.form.sessions=v.replace(/\D/g,"").slice(0,2);if(e.target.value!==A.form.sessions)e.target.value=A.form.sessions}}
+
 function render(){
+ if(ADMIN){document.getElementById("lane").innerHTML="";app.innerHTML=aHtml();return}
  lane();const fn=S.fn!=null?F[S.fn]:null;let h="";
  if(S.step===0){
   h=`<p class="eyebrow">לפני המקצה · שלב 1</p><h1>על מה אני מתאמן היום?</h1><p class="sub">בוחרים תפקוד אחד. אחד, לא יותר.</p>
@@ -1253,6 +1362,7 @@ $("crate").addEventListener("click",crateOpen);
 $("install").addEventListener("click",install);
 
 app.addEventListener("click",e=>{
+ if(ADMIN){const b=e.target.closest("button");if(b)aClick(b);return}
  /* המוסך: נגיעה בחלק במכונית או באריח מאירה את החלק ומסבירה מה הוא */
  const pt=e.target.closest("#gsv .pt");if(pt&&!pt.closest(".refl")){gSelect(+pt.dataset.k);return}
  const gt=e.target.closest(".gtile");if(gt){toStage().then(()=>gSelect(+gt.dataset.gk));return}
@@ -1276,7 +1386,7 @@ app.addEventListener("click",e=>{
    if(tOn){if(!G.parts.includes(TURBO_I))G.parts=[...G.parts,TURBO_I];G.turbo=(+G.turbo||0)+1}saveG();
    if(S.result.newPart)addPend(i);if(S.result.newTurbo)addPend(TURBO_I);    /* החלקים מחכים בקופסה במוסך */
    const ts=Date.now();S.result.id=newId();S.result.sync="sending";
-   saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
+   saveQ([...loadQ(),{action:"card",code:CODE?CODE.code:"",group:GROUP||"",card:{id:S.result.id,ts:ts,name:S.name.trim(),fn:i,goals:goalList(),rate:S.rate,
     help:helpList().join(", "),tip:cardTip(),where:S.where.map(k=>WHERE[k]).join(", "),whereTxt:S.whereTxt.trim(),
     turbo:TURBO[S.turbo]||"",newPart:S.result.newPart,pb:S.result.pb,newTurbo:S.result.newTurbo}}]);
    S.step=to;render();window.scrollTo(0,0);flush();return}
@@ -1290,6 +1400,7 @@ app.addEventListener("click",e=>{
  if(b.id==="again"){const nm=S.name;S=fresh();S.name=nm;render();window.scrollTo(0,0);return}
 });
 app.addEventListener("input",e=>{
+ if(ADMIN){aInput(e);return}
  const id=e.target.id,v=e.target.value;
  if(id==="bidea"){const k=B.sel&&B.sel[B.fi];if(k==null)return;bA(k).idea=v;bSave();const o=$("bopen");if(o)o.textContent=v.trim()?"ועכשיו, הטיפים":"אין לי רעיון. לראות טיפים";return}
  if(GF.msg&&/^g(nick|pin|num)$/.test(id)){GF.msg="";const m=$("gmsg");if(m)m.textContent=""}   /* מתקנים: ההודעה הקודמת נעלמת */
@@ -1304,10 +1415,16 @@ app.addEventListener("input",e=>{
 if(CODE&&!S.name)S.name=CODE.name;
 if(S.step>=8&&S.step<=10){GF.nick=S.name}               /* חזרה למסך קוד מוסך אחרי רענון */
 if(!CODE&&!LATER&&S.step===0)S.step=8;                   /* פתיחה ראשונה: מסך המוסך */
+if(ADMIN){                                 /* מסך המנחה: בלי לשוניות, ובלי לגעת בכרטיס שבטלפון */
+ document.getElementById("tabs").style.display="none";document.title="מסך המנחה · מרכז ע.נ.ו";
+ render();if(A.pin)aLoad();
+ app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="apin"){const b=$("alogin");if(b)aClick(b)}});
+}else{
 render();
 flush().then(pull);                        /* שולחים כרטיסים שחיכו בתור, ואז מעדכנים את המוסך מהגיליון */
-pullToday();                               /* התדריך של היום, לפי התא בגיליון */
+pullToday();                               /* התדריך של היום: של הקבוצה, או לפי התא בגיליון */
 window.addEventListener("online",flush);   /* וגם ברגע שהאינטרנט חוזר */
+}
 }
 </script>
 </body>
